@@ -19,6 +19,8 @@ dist/
 
 # Keep heavy assets out of Git. Link to them or add a download step in the README.
 *.stl
+# Berry meshes are small and required by the MuJoCo strawberry scene.
+!strawberries_mujoco/strawberries/berry_*.stl
 *.obj
 *.usd
 *.usda

@@ -1,0 +1,34 @@
+<mujocoinclude>
+  <asset>
+    <mesh name="berry_00" file="berry_00.stl"/>
+    <mesh name="berry_01" file="berry_01.stl"/>
+    <mesh name="berry_02" file="berry_02.stl"/>
+    <mesh name="berry_03" file="berry_03.stl"/>
+    <mesh name="berry_04" file="berry_04.stl"/>
+    <mesh name="berry_05" file="berry_05.stl"/>
+    <mesh name="berry_06" file="berry_06.stl"/>
+    <mesh name="berry_07" file="berry_07.stl"/>
+    <mesh name="berry_08" file="berry_08.stl"/>
+    <mesh name="berry_09" file="berry_09.stl"/>
+    <mesh name="berry_10" file="berry_10.stl"/>
+    <mesh name="berry_11" file="berry_11.stl"/>
+    <mesh name="berry_12" file="berry_12.stl"/>
+    <mesh name="berry_13" file="berry_13.stl"/>
+    <mesh name="berry_14" file="berry_14.stl"/>
+    <mesh name="berry_15" file="berry_15.stl"/>
+    <mesh name="berry_16" file="berry_16.stl"/>
+    <mesh name="berry_17" file="berry_17.stl"/>
+    <mesh name="berry_18" file="berry_18.stl"/>
+    <mesh name="berry_19" file="berry_19.stl"/>
+    <mesh name="berry_20" file="berry_20.stl"/>
+    <mesh name="berry_21" file="berry_21.stl"/>
+    <mesh name="berry_22" file="berry_22.stl"/>
+    <mesh name="berry_23" file="berry_23.stl"/>
+    <mesh name="berry_24" file="berry_24.stl"/>
+    <mesh name="berry_25" file="berry_25.stl"/>
+    <mesh name="berry_26" file="berry_26.stl"/>
+    <mesh name="berry_27" file="berry_27.stl"/>
+    <mesh name="berry_28" file="berry_28.stl"/>
+    <mesh name="berry_29" file="berry_29.stl"/>
+  </asset>
+</mujocoinclude>

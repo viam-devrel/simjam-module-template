@@ -8,8 +8,8 @@
     },
     {
       "type": "registry",
-      "name": "hackathons_simjam-template",
-      "module_id": "hackathons:simjam-template",
+      "name": "hackathons_fruits",
+      "module_id": "hackathons:fruits",
       "version": "latest"
     }
   ],
@@ -18,14 +18,66 @@
       "name": "sim-world",
       "api": "rdk:component:generic",
       "model": "viam-labs:mujoco-sim:world",
-      "attributes": {}
+      "attributes": {
+        "props": [
+          {
+            "name": "pick_block",
+            "size": 0.0313,
+            "position": [0.3, 0, 0.02],
+            "mass": 0.03,
+            "color": [1, 0, 0],
+            "static_friction": 2.0
+          }
+        ]
+      }
+    },
+    {
+      "name": "pick-arm",
+      "api": "rdk:component:arm",
+      "model": "viam-labs:mujoco-sim:arm",
+      "frame": { "parent": "world" },
+      "attributes": {
+        "world": "sim-world",
+        "asset": "lite6",
+        "max_joint_deg_s": 30
+      }
+    },
+    {
+      "name": "pick-gripper",
+      "api": "rdk:component:gripper",
+      "model": "viam-labs:mujoco-sim:gripper",
+      "frame": {
+        "parent": "pick-arm",
+        "translation": { "x": 0, "y": 0, "z": 81.1 }
+      },
+      "attributes": {
+        "world": "sim-world",
+        "mount": "pick-arm",
+        "sensorless": true
+      }
+    },
+    {
+      "name": "scene-cam",
+      "api": "rdk:component:camera",
+      "model": "viam-labs:mujoco-sim:camera",
+      "frame": {
+        "parent": "world",
+        "translation": { "x": 1200, "y": 1200, "z": 1000 },
+        "orientation": {
+          "type": "ov_degrees",
+          "value": { "x": -0.522, "y": -0.696, "z": -0.493, "th": -90 }
+        }
+      },
+      "attributes": {
+        "world": "sim-world"
+      }
     }
   ],
   "services": [
     {
       "name": "simjam-test",
       "api": "rdk:service:generic",
-      "model": "hackathons:simjam-template:simjam-test",
+      "model": "hackathons:fruits:simjam-test",
       "attributes": {
         "world": "sim-world"
       }

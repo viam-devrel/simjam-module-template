@@ -1,14 +1,26 @@
 {
   "$schema": "https://dl.viam.dev/module.schema.json",
-  "module_id": "hackathons:simjam-template",
+  "module_id": "hackathons:fruits",
   "visibility": "public",
-  "url": "https://github.com/viam-devrel/simjam-module-template",
-  "description": "TODO: one sentence on what your simulation does.",
+  "url": "https://github.com/alexcweiner/simjam-module-template",
+  "description": "Fruits MuJoCo scene: pick strawberries into two punnets and report the container weights.",
   "markdown_link": "README.md",
   "models": [
     {
       "api": "rdk:service:generic",
-      "model": "hackathons:simjam-template:simjam-test",
+      "model": "hackathons:fruits:generic-service",
+      "markdown_link": "README.md",
+      "short_description": "Picks strawberries and fills the lighter punnet."
+    },
+    {
+      "api": "rdk:component:sensor",
+      "model": "hackathons:fruits:sensor",
+      "markdown_link": "README.md",
+      "short_description": "Reads both container scales in grams."
+    },
+    {
+      "api": "rdk:service:generic",
+      "model": "hackathons:fruits:simjam-test",
       "markdown_link": "README.md",
       "short_description": "Resets the scene and runs the task once."
     }

@@ -1,0 +1,1110 @@
+{
+  "components": [
+    {
+      "api": "rdk:component:generic",
+      "attributes": {
+        "floor_texture": "textures/concrete.png",
+        "floor_texture_size": 2,
+        "lighting": {
+          "antialias": 8,
+          "headlight": 0.4,
+          "lights": [
+            {
+              "color": [
+                1,
+                0.95,
+                0.85
+              ],
+              "cutoff_deg": 35,
+              "direction": [
+                0,
+                0,
+                -1
+              ],
+              "position": [
+                0.4,
+                0,
+                2
+              ],
+              "type": "spot"
+            },
+            {
+              "color": [
+                0.35,
+                0.35,
+                0.4
+              ],
+              "direction": [
+                0.3,
+                0.2,
+                -1
+              ],
+              "shadows": false,
+              "type": "directional"
+            },
+            {
+              "color": [
+                0.25,
+                0.25,
+                0.3
+              ],
+              "direction": [
+                -0.3,
+                -0.2,
+                -1
+              ],
+              "shadows": false,
+              "type": "directional"
+            }
+          ],
+          "shadow_size": 8192,
+          "skybox": [
+            [
+              0.6,
+              0.75,
+              0.9
+            ],
+            [
+              0.2,
+              0.2,
+              0.25
+            ]
+          ]
+        },
+        "props": [
+          {
+            "color": [
+              1,
+              0,
+              0
+            ],
+            "condim": "6",
+            "friction": "1.0 0.005 0.1",
+            "mass": 0.01162,
+            "mesh": "https://raw.githubusercontent.com/alexcweiner/simjam-module-template/main/strawberries_mujoco/strawberries/berry_00.stl",
+            "name": "berry-1",
+            "position": [
+              0.275,
+              -0.25,
+              0.07
+            ],
+            "scale": 1,
+            "static_friction": 5,
+            "type": "mesh"
+          },
+          {
+            "color": [
+              1,
+              0,
+              0
+            ],
+            "condim": "6",
+            "friction": "1.0 0.005 0.1",
+            "mass": 0.00956,
+            "mesh": "https://raw.githubusercontent.com/alexcweiner/simjam-module-template/main/strawberries_mujoco/strawberries/berry_01.stl",
+            "name": "berry-2",
+            "position": [
+              0.32,
+              -0.25,
+              0.07
+            ],
+            "scale": 1,
+            "static_friction": 5,
+            "type": "mesh"
+          },
+          {
+            "color": [
+              1,
+              0,
+              0
+            ],
+            "condim": "6",
+            "friction": "1.0 0.005 0.1",
+            "mass": 0.00883,
+            "mesh": "https://raw.githubusercontent.com/alexcweiner/simjam-module-template/main/strawberries_mujoco/strawberries/berry_02.stl",
+            "name": "berry-3",
+            "position": [
+              0.365,
+              -0.25,
+              0.07
+            ],
+            "scale": 1,
+            "static_friction": 5,
+            "type": "mesh"
+          },
+          {
+            "color": [
+              1,
+              0,
+              0
+            ],
+            "condim": "6",
+            "friction": "1.0 0.005 0.1",
+            "mass": 0.01584,
+            "mesh": "https://raw.githubusercontent.com/alexcweiner/simjam-module-template/main/strawberries_mujoco/strawberries/berry_03.stl",
+            "name": "berry-4",
+            "position": [
+              -0.364,
+              0.109,
+              0.0258
+            ],
+            "scale": 1,
+            "static_friction": 5,
+            "type": "mesh"
+          },
+          {
+            "color": [
+              1,
+              0,
+              0
+            ],
+            "condim": "6",
+            "friction": "1.0 0.005 0.1",
+            "mass": 0.01156,
+            "mesh": "https://raw.githubusercontent.com/alexcweiner/simjam-module-template/main/strawberries_mujoco/strawberries/berry_04.stl",
+            "name": "berry-5",
+            "position": [
+              -0.3782,
+              0.0368,
+              0.0228
+            ],
+            "scale": 1,
+            "static_friction": 5,
+            "type": "mesh"
+          },
+          {
+            "color": [
+              1,
+              0,
+              0
+            ],
+            "condim": "6",
+            "friction": "1.0 0.005 0.1",
+            "mass": 0.01262,
+            "mesh": "https://raw.githubusercontent.com/alexcweiner/simjam-module-template/main/strawberries_mujoco/strawberries/berry_05.stl",
+            "name": "berry-6",
+            "position": [
+              -0.3782,
+              -0.0368,
+              0.0239
+            ],
+            "scale": 1,
+            "static_friction": 5,
+            "type": "mesh"
+          },
+          {
+            "color": [
+              1,
+              0,
+              0
+            ],
+            "condim": "6",
+            "friction": "1.0 0.005 0.1",
+            "mass": 0.01242,
+            "mesh": "https://raw.githubusercontent.com/alexcweiner/simjam-module-template/main/strawberries_mujoco/strawberries/berry_06.stl",
+            "name": "berry-7",
+            "position": [
+              -0.364,
+              -0.109,
+              0.0239
+            ],
+            "scale": 1,
+            "static_friction": 5,
+            "type": "mesh"
+          },
+          {
+            "color": [
+              1,
+              0,
+              0
+            ],
+            "condim": "6",
+            "friction": "1.0 0.005 0.1",
+            "mass": 0.00783,
+            "mesh": "https://raw.githubusercontent.com/alexcweiner/simjam-module-template/main/strawberries_mujoco/strawberries/berry_07.stl",
+            "name": "berry-8",
+            "position": [
+              0.275,
+              -0.19,
+              0.07
+            ],
+            "scale": 1,
+            "static_friction": 5,
+            "type": "mesh"
+          },
+          {
+            "color": [
+              1,
+              0,
+              0
+            ],
+            "condim": "6",
+            "friction": "1.0 0.005 0.1",
+            "mass": 0.01571,
+            "mesh": "https://raw.githubusercontent.com/alexcweiner/simjam-module-template/main/strawberries_mujoco/strawberries/berry_08.stl",
+            "name": "berry-9",
+            "position": [
+              0.32,
+              -0.19,
+              0.07
+            ],
+            "scale": 1,
+            "static_friction": 5,
+            "type": "mesh"
+          },
+          {
+            "color": [
+              1,
+              0,
+              0
+            ],
+            "condim": "6",
+            "friction": "1.0 0.005 0.1",
+            "mass": 0.01591,
+            "mesh": "https://raw.githubusercontent.com/alexcweiner/simjam-module-template/main/strawberries_mujoco/strawberries/berry_09.stl",
+            "name": "berry-10",
+            "position": [
+              0.365,
+              -0.19,
+              0.07
+            ],
+            "scale": 1,
+            "static_friction": 5,
+            "type": "mesh"
+          },
+          {
+            "color": [
+              1,
+              0,
+              0
+            ],
+            "condim": "6",
+            "friction": "1.0 0.005 0.1",
+            "mass": 0.01149,
+            "mesh": "https://raw.githubusercontent.com/alexcweiner/simjam-module-template/main/strawberries_mujoco/strawberries/berry_10.stl",
+            "name": "berry-11",
+            "position": [
+              0.275,
+              -0.25,
+              0.12
+            ],
+            "scale": 1,
+            "static_friction": 5,
+            "type": "mesh"
+          },
+          {
+            "color": [
+              1,
+              0,
+              0
+            ],
+            "condim": "6",
+            "friction": "1.0 0.005 0.1",
+            "mass": 0.007,
+            "mesh": "https://raw.githubusercontent.com/alexcweiner/simjam-module-template/main/strawberries_mujoco/strawberries/berry_11.stl",
+            "name": "berry-12",
+            "position": [
+              0.32,
+              -0.25,
+              0.12
+            ],
+            "scale": 1,
+            "static_friction": 5,
+            "type": "mesh"
+          },
+          {
+            "color": [
+              1,
+              0,
+              0
+            ],
+            "condim": "6",
+            "friction": "1.0 0.005 0.1",
+            "mass": 0.01997,
+            "mesh": "https://raw.githubusercontent.com/alexcweiner/simjam-module-template/main/strawberries_mujoco/strawberries/berry_12.stl",
+            "name": "berry-13",
+            "position": [
+              0.365,
+              -0.25,
+              0.12
+            ],
+            "scale": 1,
+            "static_friction": 5,
+            "type": "mesh"
+          },
+          {
+            "color": [
+              1,
+              0,
+              0
+            ],
+            "condim": "6",
+            "friction": "1.0 0.005 0.1",
+            "mass": 0.0085,
+            "mesh": "https://raw.githubusercontent.com/alexcweiner/simjam-module-template/main/strawberries_mujoco/strawberries/berry_13.stl",
+            "name": "berry-14",
+            "position": [
+              0.275,
+              -0.19,
+              0.12
+            ],
+            "scale": 1,
+            "static_friction": 5,
+            "type": "mesh"
+          },
+          {
+            "color": [
+              1,
+              0,
+              0
+            ],
+            "condim": "6",
+            "friction": "1.0 0.005 0.1",
+            "mass": 0.01126,
+            "mesh": "https://raw.githubusercontent.com/alexcweiner/simjam-module-template/main/strawberries_mujoco/strawberries/berry_14.stl",
+            "name": "berry-15",
+            "position": [
+              -0.4578,
+              0.0446,
+              0.0252
+            ],
+            "scale": 1,
+            "static_friction": 5,
+            "type": "mesh"
+          },
+          {
+            "color": [
+              1,
+              0,
+              0
+            ],
+            "condim": "6",
+            "friction": "1.0 0.005 0.1",
+            "mass": 0.01538,
+            "mesh": "https://raw.githubusercontent.com/alexcweiner/simjam-module-template/main/strawberries_mujoco/strawberries/berry_15.stl",
+            "name": "berry-16",
+            "position": [
+              -0.4578,
+              -0.0446,
+              0.0278
+            ],
+            "scale": 1,
+            "static_friction": 5,
+            "type": "mesh"
+          },
+          {
+            "color": [
+              1,
+              0,
+              0
+            ],
+            "condim": "6",
+            "friction": "1.0 0.005 0.1",
+            "mass": 0.01614,
+            "mesh": "https://raw.githubusercontent.com/alexcweiner/simjam-module-template/main/strawberries_mujoco/strawberries/berry_16.stl",
+            "name": "berry-17",
+            "position": [
+              0.32,
+              -0.19,
+              0.12
+            ],
+            "scale": 1,
+            "static_friction": 5,
+            "type": "mesh"
+          },
+          {
+            "color": [
+              1,
+              0,
+              0
+            ],
+            "condim": "6",
+            "friction": "1.0 0.005 0.1",
+            "mass": 0.00776,
+            "mesh": "https://raw.githubusercontent.com/alexcweiner/simjam-module-template/main/strawberries_mujoco/strawberries/berry_17.stl",
+            "name": "berry-18",
+            "position": [
+              0.365,
+              -0.19,
+              0.12
+            ],
+            "scale": 1,
+            "static_friction": 5,
+            "type": "mesh"
+          },
+          {
+            "color": [
+              1,
+              0,
+              0
+            ],
+            "condim": "6",
+            "friction": "1.0 0.005 0.1",
+            "mass": 0.01006,
+            "mesh": "https://raw.githubusercontent.com/alexcweiner/simjam-module-template/main/strawberries_mujoco/strawberries/berry_18.stl",
+            "name": "berry-19",
+            "position": [
+              0.275,
+              0.19,
+              0.07
+            ],
+            "scale": 1,
+            "static_friction": 5,
+            "type": "mesh"
+          },
+          {
+            "color": [
+              1,
+              0,
+              0
+            ],
+            "condim": "6",
+            "friction": "1.0 0.005 0.1",
+            "mass": 0.00999,
+            "mesh": "https://raw.githubusercontent.com/alexcweiner/simjam-module-template/main/strawberries_mujoco/strawberries/berry_19.stl",
+            "name": "berry-20",
+            "position": [
+              0.32,
+              0.19,
+              0.07
+            ],
+            "scale": 1,
+            "static_friction": 5,
+            "type": "mesh"
+          },
+          {
+            "color": [
+              1,
+              0,
+              0
+            ],
+            "condim": "6",
+            "friction": "1.0 0.005 0.1",
+            "mass": 0.00717,
+            "mesh": "https://raw.githubusercontent.com/alexcweiner/simjam-module-template/main/strawberries_mujoco/strawberries/berry_20.stl",
+            "name": "berry-21",
+            "position": [
+              0.365,
+              0.19,
+              0.07
+            ],
+            "scale": 1,
+            "static_friction": 5,
+            "type": "mesh"
+          },
+          {
+            "color": [
+              1,
+              0,
+              0
+            ],
+            "condim": "6",
+            "friction": "1.0 0.005 0.1",
+            "mass": 0.00853,
+            "mesh": "https://raw.githubusercontent.com/alexcweiner/simjam-module-template/main/strawberries_mujoco/strawberries/berry_21.stl",
+            "name": "berry-22",
+            "position": [
+              0.275,
+              0.25,
+              0.07
+            ],
+            "scale": 1,
+            "static_friction": 5,
+            "type": "mesh"
+          },
+          {
+            "color": [
+              1,
+              0,
+              0
+            ],
+            "condim": "6",
+            "friction": "1.0 0.005 0.1",
+            "mass": 0.00743,
+            "mesh": "https://raw.githubusercontent.com/alexcweiner/simjam-module-template/main/strawberries_mujoco/strawberries/berry_22.stl",
+            "name": "berry-23",
+            "position": [
+              0.32,
+              0.25,
+              0.07
+            ],
+            "scale": 1,
+            "static_friction": 5,
+            "type": "mesh"
+          },
+          {
+            "color": [
+              1,
+              0,
+              0
+            ],
+            "condim": "6",
+            "friction": "1.0 0.005 0.1",
+            "mass": 0.01056,
+            "mesh": "https://raw.githubusercontent.com/alexcweiner/simjam-module-template/main/strawberries_mujoco/strawberries/berry_23.stl",
+            "name": "berry-24",
+            "position": [
+              0.365,
+              0.25,
+              0.07
+            ],
+            "scale": 1,
+            "static_friction": 5,
+            "type": "mesh"
+          },
+          {
+            "color": [
+              1,
+              0,
+              0
+            ],
+            "condim": "6",
+            "friction": "1.0 0.005 0.1",
+            "mass": 0.0088,
+            "mesh": "https://raw.githubusercontent.com/alexcweiner/simjam-module-template/main/strawberries_mujoco/strawberries/berry_24.stl",
+            "name": "berry-25",
+            "position": [
+              0.275,
+              0.19,
+              0.12
+            ],
+            "scale": 1,
+            "static_friction": 5,
+            "type": "mesh"
+          },
+          {
+            "color": [
+              1,
+              0,
+              0
+            ],
+            "condim": "6",
+            "friction": "1.0 0.005 0.1",
+            "mass": 0.02,
+            "mesh": "https://raw.githubusercontent.com/alexcweiner/simjam-module-template/main/strawberries_mujoco/strawberries/berry_25.stl",
+            "name": "berry-26",
+            "position": [
+              0.32,
+              0.19,
+              0.12
+            ],
+            "scale": 1,
+            "static_friction": 5,
+            "type": "mesh"
+          },
+          {
+            "color": [
+              1,
+              0,
+              0
+            ],
+            "condim": "6",
+            "friction": "1.0 0.005 0.1",
+            "mass": 0.00979,
+            "mesh": "https://raw.githubusercontent.com/alexcweiner/simjam-module-template/main/strawberries_mujoco/strawberries/berry_26.stl",
+            "name": "berry-27",
+            "position": [
+              0.365,
+              0.19,
+              0.12
+            ],
+            "scale": 1,
+            "static_friction": 5,
+            "type": "mesh"
+          },
+          {
+            "color": [
+              1,
+              0,
+              0
+            ],
+            "condim": "6",
+            "friction": "1.0 0.005 0.1",
+            "mass": 0.01116,
+            "mesh": "https://raw.githubusercontent.com/alexcweiner/simjam-module-template/main/strawberries_mujoco/strawberries/berry_27.stl",
+            "name": "berry-28",
+            "position": [
+              0.275,
+              0.25,
+              0.12
+            ],
+            "scale": 1,
+            "static_friction": 5,
+            "type": "mesh"
+          },
+          {
+            "color": [
+              1,
+              0,
+              0
+            ],
+            "condim": "6",
+            "friction": "1.0 0.005 0.1",
+            "mass": 0.00737,
+            "mesh": "https://raw.githubusercontent.com/alexcweiner/simjam-module-template/main/strawberries_mujoco/strawberries/berry_28.stl",
+            "name": "berry-29",
+            "position": [
+              0.32,
+              0.25,
+              0.12
+            ],
+            "scale": 1,
+            "static_friction": 5,
+            "type": "mesh"
+          },
+          {
+            "color": [
+              1,
+              0,
+              0
+            ],
+            "condim": "6",
+            "friction": "1.0 0.005 0.1",
+            "mass": 0.01178,
+            "mesh": "https://raw.githubusercontent.com/alexcweiner/simjam-module-template/main/strawberries_mujoco/strawberries/berry_29.stl",
+            "name": "berry-30",
+            "position": [
+              0.365,
+              0.25,
+              0.12
+            ],
+            "scale": 1,
+            "static_friction": 5,
+            "type": "mesh"
+          },
+          {
+            "color": [
+              0.3,
+              0.5,
+              0.8
+            ],
+            "mass": 0.05,
+            "mesh": "https://raw.githubusercontent.com/alexcweiner/simjam-module-template/main/container.stl",
+            "name": "container-1",
+            "position": [
+              0.32,
+              -0.22,
+              0.032
+            ],
+            "scale": 0.01,
+            "type": "mesh"
+          },
+          {
+            "color": [
+              0.3,
+              0.5,
+              0.8
+            ],
+            "mass": 0.05,
+            "mesh": "https://raw.githubusercontent.com/alexcweiner/simjam-module-template/main/container.stl",
+            "name": "container-2",
+            "position": [
+              0.32,
+              0.22,
+              0.032
+            ],
+            "scale": 0.01,
+            "type": "mesh"
+          }
+        ]
+      },
+      "frame": {
+        "orientation": {
+          "type": "ov_degrees",
+          "value": {
+            "th": 0,
+            "x": 0,
+            "y": 0,
+            "z": 1
+          }
+        },
+        "parent": "world",
+        "translation": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        }
+      },
+      "model": "viam-labs:mujoco-sim:world",
+      "name": "sim-world"
+    },
+    {
+      "api": "rdk:component:arm",
+      "attributes": {
+        "asset": "ur5e",
+        "max_joint_deg_s": 30,
+        "world": "sim-world"
+      },
+      "frame": {
+        "parent": "world"
+      },
+      "model": "viam-labs:mujoco-sim:arm",
+      "name": "pick-arm"
+    },
+    {
+      "api": "rdk:component:gripper",
+      "attributes": {
+        "asset": "robotiq_2f85",
+        "mount": "pick-arm",
+        "world": "sim-world"
+      },
+      "frame": {
+        "orientation": {
+          "type": "ov_degrees",
+          "value": {
+            "th": 0,
+            "x": 0,
+            "y": 0,
+            "z": 1
+          }
+        },
+        "parent": "pick-arm",
+        "translation": {
+          "x": 0,
+          "y": 0,
+          "z": 155.8
+        }
+      },
+      "model": "viam-labs:mujoco-sim:gripper",
+      "name": "pick-gripper"
+    },
+    {
+      "api": "rdk:component:camera",
+      "attributes": {
+        "world": "sim-world"
+      },
+      "frame": {
+        "orientation": {
+          "type": "ov_degrees",
+          "value": {
+            "th": -90,
+            "x": -0.522,
+            "y": -0.696,
+            "z": -0.493
+          }
+        },
+        "parent": "world",
+        "translation": {
+          "x": 1200,
+          "y": 1200,
+          "z": 1000
+        }
+      },
+      "model": "viam-labs:mujoco-sim:camera",
+      "name": "scene-cam"
+    },
+    {
+      "api": "rdk:component:generic",
+      "attributes": {
+        "color": [
+          0.6,
+          0.5,
+          0.4
+        ],
+        "world": "sim-world"
+      },
+      "frame": {
+        "geometry": {
+          "translation": {
+            "x": 0,
+            "y": 0,
+            "z": -5
+          },
+          "type": "box",
+          "x": 2000,
+          "y": 2000,
+          "z": 10
+        },
+        "parent": "world",
+        "translation": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        }
+      },
+      "model": "viam-labs:mujoco-sim:obstacle",
+      "name": "floor"
+    },
+    {
+      "api": "rdk:component:generic",
+      "attributes": {
+        "color": [
+          0.6,
+          0.5,
+          0.4
+        ],
+        "world": "sim-world"
+      },
+      "frame": {
+        "geometry": {
+          "translation": {
+            "x": 0,
+            "y": 0,
+            "z": -10
+          },
+          "type": "box",
+          "x": 600,
+          "y": 800,
+          "z": 20
+        },
+        "parent": "world",
+        "translation": {
+          "x": 400,
+          "y": 0,
+          "z": 0
+        }
+      },
+      "model": "viam-labs:mujoco-sim:obstacle",
+      "name": "table"
+    },
+    {
+      "api": "rdk:component:sensor",
+      "attributes": {
+        "size_m": [
+          0.25,
+          0.25,
+          0.03
+        ],
+        "world": "sim-world"
+      },
+      "frame": {
+        "geometry": {
+          "translation": {
+            "x": 0,
+            "y": 0,
+            "z": -15
+          },
+          "type": "box",
+          "x": 250,
+          "y": 250,
+          "z": 30
+        },
+        "parent": "world",
+        "translation": {
+          "x": 320,
+          "y": -220,
+          "z": 30
+        }
+      },
+      "model": "viam-labs:mujoco-sim:scale",
+      "name": "scale-1"
+    },
+    {
+      "api": "rdk:component:sensor",
+      "attributes": {
+        "size_m": [
+          0.25,
+          0.25,
+          0.03
+        ],
+        "world": "sim-world"
+      },
+      "frame": {
+        "geometry": {
+          "translation": {
+            "x": 0,
+            "y": 0,
+            "z": -15
+          },
+          "type": "box",
+          "x": 250,
+          "y": 250,
+          "z": 30
+        },
+        "parent": "world",
+        "translation": {
+          "x": 320,
+          "y": 220,
+          "z": 30
+        }
+      },
+      "model": "viam-labs:mujoco-sim:scale",
+      "name": "scale-2"
+    },
+    {
+      "api": "rdk:component:sensor",
+      "attributes": {
+        "scales": {
+          "container_1_g": "scale-1",
+          "container_2_g": "scale-2"
+        }
+      },
+      "model": "hackathons:fruits:sensor",
+      "name": "container-weights"
+    },
+    {
+      "api": "rdk:component:camera",
+      "attributes": {
+        "height": 720,
+        "width": 1280,
+        "world": "sim-world"
+      },
+      "frame": {
+        "orientation": {
+          "type": "ov_degrees",
+          "value": {
+            "th": 0,
+            "x": 0,
+            "y": 0,
+            "z": 1
+          }
+        },
+        "parent": "pick-arm",
+        "translation": {
+          "x": 0,
+          "y": -50,
+          "z": 0
+        }
+      },
+      "model": "viam-labs:mujoco-sim:camera",
+      "name": "berry-cam"
+    },
+    {
+      "api": "rdk:component:generic",
+      "attributes": {
+        "color": [
+          0.1,
+          0.1,
+          0.12
+        ],
+        "world": "sim-world"
+      },
+      "frame": {
+        "geometry": {
+          "translation": {
+            "x": 0,
+            "y": 0,
+            "z": 4
+          },
+          "type": "box",
+          "x": 250,
+          "y": 170,
+          "z": 8
+        },
+        "orientation": {
+          "type": "ov_degrees",
+          "value": {
+            "th": 0,
+            "x": 0,
+            "y": 0,
+            "z": 1
+          }
+        },
+        "parent": "world",
+        "translation": {
+          "x": 550,
+          "y": 0,
+          "z": 0
+        }
+      },
+      "model": "viam-labs:mujoco-sim:obstacle",
+      "name": "tablet"
+    },
+    {
+      "api": "rdk:component:audio_out",
+      "attributes": {},
+      "model": "viam:system-audio:speaker",
+      "name": "status-speaker"
+    }
+  ],
+  "fragments": [
+    {
+      "id": "b511adfa-80ab-4a70-9bd5-fbb14696b17e"
+    }
+  ],
+  "modules": [
+    {
+      "module_id": "viam-labs:mujoco-sim",
+      "name": "viam-labs_mujoco-sim",
+      "type": "registry",
+      "version": "latest"
+    },
+    {
+      "module_id": "viam:robotiq-epick",
+      "name": "viam_robotiq-epick",
+      "type": "registry",
+      "version": "latest"
+    },
+    {
+      "module_id": "hackathons:fruits",
+      "name": "hackathons_fruits",
+      "type": "registry",
+      "version": "0.0.2"
+    },
+    {
+      "module_id": "viam:system-audio",
+      "name": "viam_system-audio",
+      "type": "registry",
+      "version": "latest"
+    }
+  ],
+  "services": [
+    {
+      "api": "rdk:service:world_state_store",
+      "attributes": {
+        "world": "sim-world"
+      },
+      "model": "viam-labs:mujoco-sim:world_state",
+      "name": "world-state"
+    },
+    {
+      "api": "rdk:service:generic",
+      "attributes": {
+        "arm": "pick-arm",
+        "container_prop": "container-1",
+        "gripper": "pick-gripper",
+        "motion": "builtin",
+        "position_joints_deg": {
+          "above_berries": [
+            180,
+            -91.76,
+            -73.44,
+            -104.8,
+            90,
+            0
+          ],
+          "above_containers": [
+            0,
+            -90,
+            -90,
+            -90,
+            90,
+            0
+          ],
+          "home": [
+            90,
+            -90,
+            -90,
+            -90,
+            90,
+            0
+          ]
+        },
+        "target_g": 300,
+        "world": "sim-world"
+      },
+      "model": "hackathons:fruits:generic-service",
+      "name": "code-1"
+    },
+    {
+      "api": "rdk:service:vision",
+      "attributes": {
+        "camera_name": "berry-cam",
+        "detect_color": "#ff0000",
+        "hue_tolerance_pct": 0.05,
+        "label": "red",
+        "segment_size_px": 10
+      },
+      "model": "rdk:builtin:color_detector",
+      "name": "berry-detector"
+    },
+    {
+      "api": "rdk:service:generic",
+      "attributes": {
+        "world": "sim-world"
+      },
+      "model": "hackathons:fruits:simjam-test",
+      "name": "simjam-test"
+    }
+  ]
+}

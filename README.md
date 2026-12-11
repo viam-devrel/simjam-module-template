@@ -1,57 +1,51 @@
-# TODO: your simulation's name
+# Fruits
 
-<!-- Sim Jam entry. Replace every TODO. Judges score "can a developer who has
-     never seen this run it?" from this file alone. -->
+MuJoCo strawberry scene on the Hackathons machine **Fruits**. A UR arm with a Robotiq EPick picks berries from a pool and drops them into two containers until each is near a target weight. The scene, the arm, and the gripper come from registry modules that are not vendored in this repo: `viam-labs:mujoco-sim` and `viam:robotiq-epick`.
 
-TODO: two or three sentences. What is the scene, what does the robot do, and
-what does a passing run look like?
+The machine part is `cbf3e29e-13f8-4013-b46c-e20f4eceaaf6`. Its current config, with secrets removed, is [`machine/fruits.config.json`](machine/fruits.config.json).
 
-- Simulator: TODO MuJoCo on a laptop | MuJoCo in the cloud | Isaac Sim in the cloud
-- Module: `hackathons:simjam-template`
-- Team: TODO
-- Video: TODO
+## Module
 
-## Run it
+`hackathons:fruits` provides three models:
 
-<!-- For a stranger with a Viam account and nothing else. -->
+| Model | Resource | What it does |
+| --- | --- | --- |
+| `hackathons:fruits:generic-service` | `code-1` | Picks a detected berry and drops it in the lighter punnet that is not full yet. [`src/models/generic_service.py`](src/models/generic_service.py) |
+| `hackathons:fruits:sensor` | `container-weights` | Reads both scales in grams and can scatter a random berry split into the punnets. [`src/models/sensor.py`](src/models/sensor.py) |
+| `hackathons:fruits:simjam-test` | `simjam-test` | Resets the world and runs the task. `run_task` is still the template stub. [`src/models/simjam_test.py`](src/models/simjam_test.py) |
 
-1. Create a machine in the Viam app.
-2. CONFIGURE tab, JSON view, paste [`machine-configs/mujoco.json`](machine-configs/mujoco.json) or [`machine-configs/isaac.json`](machine-configs/isaac.json), whichever simulator this entry uses. Save.
-3. TODO: start the simulator (laptop viam-server, or Start simulation in the app).
-4. TODO: what to wait for in LOGS, and how long the first start takes.
+`machine-configs/` is the template sample for `hackathons:fruits`. The Fruits part config is [`machine/fruits.config.json`](machine/fruits.config.json). `code-1` and `container-weights` in that file use the fruits models above. The separate inline modules are no longer in the config.
 
-## Run the task
+Berry masses still disagree. `DEFAULT_BERRIES` in the pick service is the 7–20 g table. `BERRY_G` in the sensor is a different integer table, and the `sim-world` prop masses in the config are the mesh volumes (up to about 46 g). Both containers are 50 g.
 
-Send these to the `simjam-test` service (CONFIGURE tab, the service's DoCommand box):
+## Hot reload onto Fruits
 
-| Command | Returns |
-| --- | --- |
-| `{"command": "reset"}` | `{"reset": true}` |
-| `{"command": "run"}` | `{"passed": true or false, "summary": "...", "metrics": {...}}` |
-| `{"command": "status"}` | The last `run` result |
+From the repo root, cloud-build `hackathons:fruits` and restart it on the part:
 
-TODO: what `run` does and how it decides pass or fail. The task itself is `run_task` in [`src/models/simjam_test.py`](src/models/simjam_test.py).
+```sh
+viam module reload --part-id cbf3e29e-13f8-4013-b46c-e20f4eceaaf6
+```
 
-## What can go wrong
+Build locally with `./setup.sh && ./build.sh`.
 
-TODO
+## Cut a versioned release
 
-## Assets
+`hackathons:fruits` `0.0.2` is the version pinned in [`machine/fruits.config.json`](machine/fruits.config.json). The next release is a tag with no `v` prefix.
 
-<!-- Meshes, USD files, textures: source and license for each. Large files
-     stay out of Git; link them. -->
+Manual cloud build from this directory:
 
-TODO
+```sh
+viam module build start --version 0.0.2 --from-source --wait
+```
 
-## Develop
+Then set that version on the `hackathons_fruits` module entry in the part config.
 
-| Do | Command, from this directory |
-| --- | --- |
-| Rename the module (once, first) | `python3 scripts/rename.py <your-module>` |
-| Register the module (once) | `viam module create --name <your-module> --public-namespace hackathons`, then `viam module update` |
-| Publish a version | `viam module build start --version 0.0.1 --from-source --wait` |
-| Hot reload onto one machine | `viam module reload --part-id <part id>` |
-| Build locally | `./setup.sh && ./build.sh` |
+A GitHub Actions workflow is proposed in [`.github/workflows/viam-build.yml`](.github/workflows/viam-build.yml). It uses `viamrobotics/build-action` and runs when a version tag is pushed. It stays off until that file is on the default branch and the repo has Actions secrets `viam_key_id` and `viam_key_value` (an organization API key for Hackathons, not a key committed here). The workflow publishes the root module only.
+
+```sh
+git tag 0.0.2
+git push origin 0.0.2
+```
 
 ## License
 
