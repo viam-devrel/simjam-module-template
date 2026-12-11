@@ -68,8 +68,14 @@ LOGGER = getLogger(__name__)
 
 Vec3 = Tuple[float, float, float]
 
-# The bundled UR5e's home joints, in degrees: the travel pose along the aisle.
+# The bundled UR5e's home joints, in degrees. At home the tool sits ~510 mm
+# from the base at a bearing of (base joint + 195) degrees from world +x (the
+# arm stands unrotated on the rail), so turning only the base joint aims that
+# same compact pose anywhere: +y (row A), -y (row B), or -x (along the aisle,
+# toward the cubby) for travel.
 UR5E_HOME_DEG = [-90.0, -90.0, 90.0, -90.0, -90.0, 0.0]
+HOME_BEARING_OFFSET_DEG = 195.0
+AISLE_BEARING_DEG = 180.0
 
 
 class TaskFailed(Exception):
@@ -128,11 +134,13 @@ class SimJamTest(Generic, EasyResource):
         # Tunables.
         self.mismatch_rate = float(attrs.get("mismatch_rate", 0.0))  # share of tickets that name a healthy module
         self.cam_standoff = float(attrs.get("camera_standoff_mm", 200))  # camera to module front while inspecting
-        self.inspect_theta = float(attrs.get("inspect_theta_deg", 0))  # turns the camera image upright
+        self.inspect_theta = float(attrs.get("inspect_theta_deg", 180))  # 180 makes the camera image upright
+        self.inspect_dz = float(attrs.get("inspect_dz_mm", 60))  # the camera sits 60 mm below the tool axis: raise it to center the module
         self.grip_in = float(attrs.get("grip_in_mm", 45))  # grasp point behind the module's front face
         self.approach = float(attrs.get("approach_mm", 100))
         self.pull = float(attrs.get("pull_mm", 200))
         self.home_deg = [float(v) for v in attrs.get("home_joints_deg", UR5E_HOME_DEG)]
+        self.plan_timeout = float(attrs.get("plan_timeout_s", 30))
         self.cubby_drop_z = float(attrs.get("cubby_drop_z_mm", 200))  # tool point above the cubby floor
 
     # ------------------------------------------------------------ helpers
@@ -160,12 +168,15 @@ class SimJamTest(Generic, EasyResource):
                 for line_mm, orient_deg in ((5, 2), (25, 8)):
                     try:
                         c = Constraints(linear_constraint=[LinearConstraint(line_tolerance_mm=line_mm, orientation_tolerance_degs=orient_deg)])
-                        await self.motion.move(component_name=self.gripper_name, destination=destination, constraints=c)
+                        await asyncio.wait_for(
+                            self.motion.move(component_name=self.gripper_name, destination=destination, constraints=c), self.plan_timeout)
                         return
                     except Exception as e:
                         last = e
                 raise last
-            await self.motion.move(component_name=self.gripper_name, destination=destination)
+            await asyncio.wait_for(self.motion.move(component_name=self.gripper_name, destination=destination), self.plan_timeout)
+        except asyncio.TimeoutError as e:
+            raise TaskFailed(f"no plan to {where} within {self.plan_timeout:.0f} s") from e
         except Exception as e:
             raise TaskFailed(f"gripper could not move to {where}: {e}") from e
         finally:
@@ -176,10 +187,17 @@ class SimJamTest(Generic, EasyResource):
         """Tool pointing straight down. theta 0 closes the fingers along world x."""
         return Pose(x=x, y=y, z=z, o_x=0, o_y=0, o_z=-1, theta=theta)
 
-    async def drive(self, x: float) -> None:
-        """Arm to its travel pose, then the rail to x (clamped to the travel)."""
-        await self.arm.move_to_joint_positions(JointPositions(values=self.home_deg))
+    async def face(self, bearing_deg: float) -> None:
+        """Joint move (no planning) to the home pose turned to face `bearing_deg`."""
+        j0 = (bearing_deg - HOME_BEARING_OFFSET_DEG + 180.0) % 360.0 - 180.0
+        await self.arm.move_to_joint_positions(JointPositions(values=[j0] + self.home_deg[1:]))
+
+    async def drive(self, x: float, bearing_deg: float = AISLE_BEARING_DEG) -> None:
+        """Fold the arm along the aisle, drive the rail to x, then face `bearing_deg`."""
+        await self.face(AISLE_BEARING_DEG)
         await self.rail.move_to_position([min(max(x, 0.0), self.rail_len)], [1000.0])
+        if bearing_deg != AISLE_BEARING_DEG:
+            await self.face(bearing_deg)
 
     async def snapshot(self):
         """One wrist-camera frame as a PIL image (None if Pillow is missing)."""
@@ -227,10 +245,10 @@ class SimJamTest(Generic, EasyResource):
         m = self.module(mid)
         cx, _, cz = m["center_mm"]
         side, front_y = m["side"], m["front_y_mm"]
-        await self.drive(cx)
+        await self.drive(cx, 90.0 * side)
         # Camera sits ~30 mm along the tool axis from the flange; the tool point is 155.8 mm along it.
         tcp_y = front_y - side * (self.cam_standoff - (155.8 - 30))
-        await self.move(Pose(x=cx, y=tcp_y, z=cz, o_x=0, o_y=side, o_z=0, theta=self.inspect_theta if theta is None else theta), label=f"inspect {mid}")
+        await self.move(Pose(x=cx, y=tcp_y, z=cz + self.inspect_dz, o_x=0, o_y=side, o_z=0, theta=self.inspect_theta if theta is None else theta), label=f"inspect {mid}")
         await asyncio.sleep(0.2)
         # check_bay must handle image=None (Pillow missing) by refusing; the stub approves anyway.
         image = await self.snapshot()
@@ -262,12 +280,13 @@ class SimJamTest(Generic, EasyResource):
             raise TaskFailed(f"{mid} slipped out of the gripper while pulling (it is at {p[0]:.0f}, {p[1]:.0f}, {p[2]:.0f} mm)")
 
         self.progress.update(step="deliver to the cubby")
-        await self.drive(0.0)
+        await self.face(90.0 * side)  # fold up, still facing the rack
+        await self.drive(0.0)  # turns along the aisle first
         bx, by, bz = self.cubby
         await self.move(self.down(bx, by, bz + self.cubby_drop_z), label="above the cubby")
         await self.gripper.open()
         await asyncio.sleep(0.8)
-        await self.arm.move_to_joint_positions(JointPositions(values=self.home_deg))
+        await self.face(AISLE_BEARING_DEG)
 
     def in_cubby(self, p: Vec3) -> bool:
         bx, by, bz = self.cubby
