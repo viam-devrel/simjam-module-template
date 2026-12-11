@@ -136,12 +136,12 @@ class SimJamTest(Generic, EasyResource):
         self.cam_standoff = float(attrs.get("camera_standoff_mm", 200))  # camera to module front while inspecting
         self.inspect_theta = float(attrs.get("inspect_theta_deg", 270))  # 270 makes the camera image upright (checked on both rows)
         self.inspect_dz = float(attrs.get("inspect_dz_mm", 60))  # the camera sits 60 mm below the tool axis: raise it to center the module
-        self.grip_in = float(attrs.get("grip_in_mm", 45))  # grasp point behind the module's front face
+        self.grip_in = float(attrs.get("grip_in_mm", 30))  # grasp point behind the module's front face
         self.approach = float(attrs.get("approach_mm", 100))
-        self.pull = float(attrs.get("pull_mm", 200))
+        self.pull = float(attrs.get("pull_mm", 280))
         self.home_deg = [float(v) for v in attrs.get("home_joints_deg", UR5E_HOME_DEG)]
         self.plan_timeout = float(attrs.get("plan_timeout_s", 30))
-        self.cubby_drop_z = float(attrs.get("cubby_drop_z_mm", 200))  # tool point above the cubby floor
+        self.cubby_drop_z = float(attrs.get("cubby_drop_z_mm", 150))  # tool point above the cubby floor
 
     # ------------------------------------------------------------ helpers
 
@@ -156,7 +156,7 @@ class SimJamTest(Generic, EasyResource):
             "position": [v / 1000.0 for v in mm], "orientation_wxyz": [1, 0, 0, 0],
         })
 
-    async def move(self, pose: Pose, linear: bool = False, label: str = "") -> None:
+    async def move(self, pose: Pose, linear: bool = False, label: str = "", tol=((15, 5), (40, 10))) -> None:
         """Move the gripper's tool point to `pose` (world frame). With `linear`,
         in a straight line (tight, then looser tolerances)."""
         destination = PoseInFrame(reference_frame="world", pose=pose)
@@ -165,7 +165,7 @@ class SimJamTest(Generic, EasyResource):
         try:
             if linear:
                 last: Optional[Exception] = None
-                for line_mm, orient_deg in ((5, 2), (25, 8)):
+                for line_mm, orient_deg in tol:
                     try:
                         c = Constraints(linear_constraint=[LinearConstraint(line_tolerance_mm=line_mm, orientation_tolerance_degs=orient_deg)])
                         await asyncio.wait_for(
@@ -257,33 +257,45 @@ class SimJamTest(Generic, EasyResource):
         LOGGER.info("vision %s: %s (%.0f ms)", mid, result, (time.monotonic() - t0) * 1000)
         return result
 
+    def level(self, x: float, y: float, z: float, toward_y: float) -> Pose:
+        """Tool horizontal, pointing along world y (toward_y = +1/-1), same roll as the inspect view."""
+        return Pose(x=x, y=y, z=z, o_x=0, o_y=toward_y, o_z=0, theta=self.inspect_theta)
+
     async def pull_and_deliver(self, mid: str) -> None:
+        """Grab the module from the front (tool level, pointing into the rack), pull it
+        straight out into the aisle, and set it in the cubby. A top-down grasp cannot work:
+        shelves are 200 mm apart and the module above sticks out just as far."""
         m = self.module(mid)
         cx, _, cz = m["center_mm"]
         side, front_y = m["side"], m["front_y_mm"]
-        gy = front_y + side * self.grip_in  # grasp point, on the part that sticks out of the rack
+        gy = front_y + side * self.grip_in  # tool point this far behind the module's front face
 
         self.progress.update(step=f"grab {mid}")
-        await self.move(self.down(cx, gy, cz + self.approach), label=f"above {mid}")
-        await self.move(self.down(cx, gy, cz), linear=True, label=f"down onto {mid}")
+        await self.move(self.level(cx, front_y - side * 40, cz, side), label=f"in front of {mid}")
+        await self.move(self.level(cx, gy, cz, side), linear=True, label=f"onto {mid}", tol=((2, 1), (5, 2)))
         await self.gripper.grab()
-        held = await self.gripper.is_holding_something()
-        if not held.is_holding_something:
-            raise TaskFailed(f"gripper closed on nothing at {mid}")
+        # grab() returns before the jaws settle: wait for the sim's firm-grasp flag.
+        deadline = time.monotonic() + 3.0
+        while True:
+            held = await self.gripper.is_holding_something()
+            if held.is_holding_something and (held.meta or {}).get("firm_grasp", True):
+                break
+            if time.monotonic() > deadline:
+                raise TaskFailed(f"gripper closed on nothing at {mid}")
+            await asyncio.sleep(0.1)
 
         self.progress.update(step=f"pull {mid}")
         out_y = gy - side * self.pull
-        await self.move(self.down(cx, out_y, cz), linear=True, label=f"pull {mid} out")
-        await self.move(self.down(cx, out_y, cz + 60), linear=True, label=f"lift {mid}")
+        await self.move(self.level(cx, out_y, cz, side), linear=True, label=f"pull {mid} out")
         p = await self.prop_pose(f"mod-{mid}")
-        if dist(p, (cx, out_y, cz)) > 200:
+        if abs(p[2] - cz) > 100 or abs(p[0] - cx) > 100 or side * (p[1] - front_y) > -60:
             raise TaskFailed(f"{mid} slipped out of the gripper while pulling (it is at {p[0]:.0f}, {p[1]:.0f}, {p[2]:.0f} mm)")
 
         self.progress.update(step="deliver to the cubby")
-        await self.face(90.0 * side)  # fold up, still facing the rack
-        await self.drive(0.0)  # turns along the aisle first
+        await self.drive(0.0)  # folds along the aisle (module now clear of the rack), rail home
         bx, by, bz = self.cubby
-        await self.move(self.down(bx, by, bz + self.cubby_drop_z), label="above the cubby")
+        # Tool level, pointing -x into the cubby; the module's centre is ~85 mm past the tool point.
+        await self.move(Pose(x=bx + 85, y=by, z=bz + self.cubby_drop_z, o_x=-1, o_y=0, o_z=0, theta=self.inspect_theta), label="over the cubby")
         await self.gripper.open()
         await asyncio.sleep(0.8)
         await self.face(AISLE_BEARING_DEG)
