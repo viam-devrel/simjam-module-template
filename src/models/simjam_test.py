@@ -134,7 +134,7 @@ class SimJamTest(Generic, EasyResource):
         # Tunables.
         self.mismatch_rate = float(attrs.get("mismatch_rate", 0.0))  # share of tickets that name a healthy module
         self.cam_standoff = float(attrs.get("camera_standoff_mm", 200))  # camera to module front while inspecting
-        self.inspect_theta = float(attrs.get("inspect_theta_deg", 180))  # 180 makes the camera image upright
+        self.inspect_theta = float(attrs.get("inspect_theta_deg", 270))  # 270 makes the camera image upright (checked on both rows)
         self.inspect_dz = float(attrs.get("inspect_dz_mm", 60))  # the camera sits 60 mm below the tool axis: raise it to center the module
         self.grip_in = float(attrs.get("grip_in_mm", 45))  # grasp point behind the module's front face
         self.approach = float(attrs.get("approach_mm", 100))
