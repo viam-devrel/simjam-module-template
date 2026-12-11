@@ -1,14 +1,14 @@
 {
   "$schema": "https://dl.viam.dev/module.schema.json",
-  "module_id": "hackathons:simjam-template",
+  "module_id": "hackathons:arm-simjam-module",
   "visibility": "public",
-  "url": "https://github.com/viam-devrel/simjam-module-template",
+  "url": "https://github.com/JC989/arm-simjam-module",
   "description": "TODO: one sentence on what your simulation does.",
   "markdown_link": "README.md",
   "models": [
     {
       "api": "rdk:service:generic",
-      "model": "hackathons:simjam-template:simjam-test",
+      "model": "hackathons:arm-simjam-module:simjam-test",
       "markdown_link": "README.md",
       "short_description": "Resets the scene and runs the task once."
     }
@@ -16,8 +16,8 @@
   "entrypoint": "dist/main",
   "first_run": "",
   "build": {
-    "build": "./build.sh",
-    "setup": "./setup.sh",
+    "build": "sh build.sh",
+    "setup": "sh setup.sh",
     "path": "dist/archive.tar.gz",
     "arch": [
       "linux/amd64",
