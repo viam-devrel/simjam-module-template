@@ -10,21 +10,29 @@ Write your task in `run_task`, and anything your scene needs before a run in
 `reset`. Add attributes and dependencies as your scene needs them.
 """
 
+import asyncio
 import time
 from typing import ClassVar, Mapping, Optional, Sequence, Tuple
 
 from typing_extensions import Self
+from viam.components.arm import Arm
 from viam.components.generic import Generic as GenericComponent
+from viam.components.gripper import Gripper
 from viam.logging import getLogger
 from viam.proto.app.robot import ComponentConfig
 from viam.proto.common import ResourceName
+from viam.proto.component.arm import JointPositions
 from viam.resource.base import ResourceBase
 from viam.resource.easy_resource import EasyResource
 from viam.resource.types import Model, ModelFamily
 from viam.services.generic import Generic
+from viam.services.vision import VisionClient
 from viam.utils import ValueTypes, struct_to_dict
 
 LOGGER = getLogger(__name__)
+
+# Joint angles that hold the wrist camera straight above the boxes (from the vision-pick example).
+SURVEY_JOINTS_DEG = [-206, -90, 91, -91, -90, 64]
 
 
 class SimJamTest(Generic, EasyResource):
@@ -49,13 +57,15 @@ class SimJamTest(Generic, EasyResource):
         """
         attrs = struct_to_dict(config.attributes)
         world = str(attrs.get("world", "sim-world"))
-        return [world], []
+        return [world, "pick-arm", "pick-gripper", "shapes"], []
 
     def reconfigure(self, config: ComponentConfig, dependencies: Mapping[ResourceName, ResourceBase]) -> None:
         attrs = struct_to_dict(config.attributes)
         world = str(attrs.get("world", "sim-world"))
         self.world = dependencies[GenericComponent.get_resource_name(world)]
-        # TODO: read your other attributes and dependencies here.
+        self.arm = dependencies[Arm.get_resource_name("pick-arm")]
+        self.gripper = dependencies[Gripper.get_resource_name("pick-gripper")]
+        self.shapes = dependencies[VisionClient.get_resource_name("shapes")]
 
     async def reset(self) -> dict:
         """Put the scene back to its starting state."""
@@ -66,14 +76,29 @@ class SimJamTest(Generic, EasyResource):
         return {"reset": True}
 
     async def run_task(self) -> dict:
-        """Your task: drive the robot once, then decide whether it passed.
+        """Demo: look at the table, count the boxes by color, work the gripper.
 
-        Return {"passed": bool, "summary": "<one line>", "metrics": {...}}.
-        `run` adds the run time to metrics, so you don't need to time it.
-        As shipped it moves nothing.
+        Passes if the camera sees 4 red and 4 blue boxes.
         """
-        # TODO: drive the robot, then measure the result.
-        return {"passed": False, "summary": "TODO: write your task in run_task", "metrics": {}}
+        # 1. Move the arm so the wrist camera looks down at the table.
+        await self.arm.move_to_joint_positions(JointPositions(values=SURVEY_JOINTS_DEG))
+        await asyncio.sleep(1)  # let the picture settle
+
+        # 2. Classify. Each label ends in the color, such as "<shape>-red".
+        detections = await self.shapes.get_detections_from_camera("wrist-cam")
+        labels = [d.class_name for d in detections]
+        red = sum(label.endswith("red") for label in labels)
+        blue = sum(label.endswith("blue") for label in labels)
+
+        # 3. Close and open the gripper.
+        await self.gripper.grab()
+        await self.gripper.open()
+
+        return {
+            "passed": red == 4 and blue == 4,
+            "summary": f"Saw {red} red and {blue} blue boxes (expected 4 and 4)",
+            "metrics": {"red": red, "blue": blue, "labels": labels},
+        }
 
     async def run(self) -> dict:
         """Run the task once, time it, and keep the result for `status`."""
