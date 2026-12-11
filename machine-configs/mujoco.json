@@ -11,24 +11,6 @@
       "name": "hackathons_arm-simjam-module",
       "module_id": "hackathons:arm-simjam-module",
       "version": "latest"
-    },
-    {
-      "type": "registry",
-      "name": "devrel_shape-finder",
-      "module_id": "devrel:shape-finder",
-      "version": "latest"
-    },
-    {
-      "type": "registry",
-      "name": "viam_detections-to-segments",
-      "module_id": "viam:detections-to-segments",
-      "version": "latest"
-    },
-    {
-      "type": "registry",
-      "name": "viam-labs_grasp-pose",
-      "module_id": "viam-labs:grasp-pose",
-      "version": "latest"
     }
   ],
   "components": [
@@ -39,360 +21,1681 @@
       "attributes": {
         "props": [
           {
-            "name": "red_1",
+            "name": "mod-R1-S1",
             "type": "cube",
             "size": 1,
             "scale": [
-              0.05,
-              0.05,
-              0.04
+              0.06,
+              0.23,
+              0.06
             ],
             "position": [
-              0.38,
-              -0.13,
-              0.025
+              1.05,
+              0.725,
+              0.25
             ],
-            "orientation_wxyz": [
-              0.984808,
-              0,
-              0,
-              0.173648
-            ],
-            "mass": 0.1,
+            "mass": 0.04,
             "color": [
-              0.85,
-              0.08,
-              0.08
-            ],
-            "static_friction": 1.5
-          },
-          {
-            "name": "blue_1",
-            "type": "cube",
-            "size": 1,
-            "scale": [
-              0.08,
-              0.04,
-              0.04
-            ],
-            "position": [
-              0.51,
-              -0.135,
-              0.025
-            ],
-            "orientation_wxyz": [
-              0.953717,
-              0,
-              0,
-              -0.300706
-            ],
-            "mass": 0.1,
-            "color": [
-              0.08,
               0.15,
-              0.85
+              0.17,
+              0.2
             ],
-            "static_friction": 1.5
+            "static_friction": 2.5,
+            "texture": "https://raw.githubusercontent.com/JC989/arm-simjam-module/main/assets/labels/R1-S1.png"
           },
           {
-            "name": "red_2",
+            "name": "led-R1-S1",
+            "type": "cube",
+            "size": 0.02,
+            "position": [
+              1.105,
+              0.71,
+              0.23
+            ],
+            "mass": 0.01,
+            "color": [
+              0.1,
+              0.8,
+              0.1
+            ]
+          },
+          {
+            "name": "mod-R1-S2",
             "type": "cube",
             "size": 1,
             "scale": [
-              0.08,
-              0.04,
-              0.04
+              0.06,
+              0.23,
+              0.06
             ],
             "position": [
-              0.64,
-              -0.125,
-              0.025
+              1.05,
+              0.725,
+              0.45
             ],
-            "orientation_wxyz": [
-              0.866025,
-              0,
-              0,
-              0.5
-            ],
-            "mass": 0.1,
+            "mass": 0.04,
             "color": [
-              0.85,
-              0.08,
-              0.08
-            ],
-            "static_friction": 1.5
-          },
-          {
-            "name": "blue_2",
-            "type": "cube",
-            "size": 1,
-            "scale": [
-              0.05,
-              0.05,
-              0.04
-            ],
-            "position": [
-              0.385,
-              0.0,
-              0.025
-            ],
-            "orientation_wxyz": [
-              0.996195,
-              0,
-              0,
-              0.087156
-            ],
-            "mass": 0.1,
-            "color": [
-              0.08,
               0.15,
-              0.85
+              0.17,
+              0.2
             ],
-            "static_friction": 1.5
+            "static_friction": 2.5,
+            "texture": "https://raw.githubusercontent.com/JC989/arm-simjam-module/main/assets/labels/R1-S2.png"
           },
           {
-            "name": "red_3",
+            "name": "led-R1-S2",
+            "type": "cube",
+            "size": 0.02,
+            "position": [
+              1.105,
+              0.71,
+              0.43
+            ],
+            "mass": 0.01,
+            "color": [
+              0.1,
+              0.8,
+              0.1
+            ]
+          },
+          {
+            "name": "mod-R1-S3",
             "type": "cube",
             "size": 1,
             "scale": [
-              0.05,
-              0.05,
-              0.04
+              0.06,
+              0.23,
+              0.06
             ],
             "position": [
-              0.515,
-              0.005,
-              0.025
+              1.05,
+              0.725,
+              0.65
             ],
-            "orientation_wxyz": [
-              0.991445,
-              0,
-              0,
-              -0.130526
-            ],
-            "mass": 0.1,
+            "mass": 0.04,
             "color": [
-              0.85,
-              0.08,
-              0.08
-            ],
-            "static_friction": 1.5
-          },
-          {
-            "name": "blue_3",
-            "type": "cube",
-            "size": 1,
-            "scale": [
-              0.08,
-              0.04,
-              0.04
-            ],
-            "position": [
-              0.635,
-              -0.005,
-              0.025
-            ],
-            "orientation_wxyz": [
-              0.793353,
-              0,
-              0,
-              0.608761
-            ],
-            "mass": 0.1,
-            "color": [
-              0.08,
               0.15,
-              0.85
+              0.17,
+              0.2
             ],
-            "static_friction": 1.5
+            "static_friction": 2.5,
+            "texture": "https://raw.githubusercontent.com/JC989/arm-simjam-module/main/assets/labels/R1-S3.png"
           },
           {
-            "name": "red_4",
+            "name": "led-R1-S3",
+            "type": "cube",
+            "size": 0.02,
+            "position": [
+              1.105,
+              0.71,
+              0.63
+            ],
+            "mass": 0.01,
+            "color": [
+              0.1,
+              0.8,
+              0.1
+            ]
+          },
+          {
+            "name": "mod-R2-S1",
             "type": "cube",
             "size": 1,
             "scale": [
-              0.08,
-              0.04,
-              0.04
+              0.06,
+              0.23,
+              0.06
             ],
             "position": [
-              0.38,
-              0.13,
-              0.025
+              1.75,
+              0.725,
+              0.25
             ],
-            "orientation_wxyz": [
-              0.866025,
-              0,
-              0,
-              -0.5
-            ],
-            "mass": 0.1,
+            "mass": 0.04,
             "color": [
-              0.85,
-              0.08,
-              0.08
-            ],
-            "static_friction": 1.5
-          },
-          {
-            "name": "blue_4",
-            "type": "cube",
-            "size": 1,
-            "scale": [
-              0.05,
-              0.05,
-              0.04
-            ],
-            "position": [
-              0.51,
-              0.125,
-              0.025
-            ],
-            "orientation_wxyz": [
-              0.92388,
-              0,
-              0,
-              0.382683
-            ],
-            "mass": 0.1,
-            "color": [
-              0.08,
               0.15,
-              0.85
+              0.17,
+              0.2
             ],
-            "static_friction": 1.5
+            "static_friction": 2.5,
+            "texture": "https://raw.githubusercontent.com/JC989/arm-simjam-module/main/assets/labels/R2-S1.png"
+          },
+          {
+            "name": "led-R2-S1",
+            "type": "cube",
+            "size": 0.02,
+            "position": [
+              1.805,
+              0.71,
+              0.23
+            ],
+            "mass": 0.01,
+            "color": [
+              0.1,
+              0.8,
+              0.1
+            ]
+          },
+          {
+            "name": "mod-R2-S2",
+            "type": "cube",
+            "size": 1,
+            "scale": [
+              0.06,
+              0.23,
+              0.06
+            ],
+            "position": [
+              1.75,
+              0.725,
+              0.45
+            ],
+            "mass": 0.04,
+            "color": [
+              0.15,
+              0.17,
+              0.2
+            ],
+            "static_friction": 2.5,
+            "texture": "https://raw.githubusercontent.com/JC989/arm-simjam-module/main/assets/labels/R2-S2.png"
+          },
+          {
+            "name": "led-R2-S2",
+            "type": "cube",
+            "size": 0.02,
+            "position": [
+              1.805,
+              0.71,
+              0.43
+            ],
+            "mass": 0.01,
+            "color": [
+              0.1,
+              0.8,
+              0.1
+            ]
+          },
+          {
+            "name": "mod-R2-S3",
+            "type": "cube",
+            "size": 1,
+            "scale": [
+              0.06,
+              0.23,
+              0.06
+            ],
+            "position": [
+              1.75,
+              0.725,
+              0.65
+            ],
+            "mass": 0.04,
+            "color": [
+              0.15,
+              0.17,
+              0.2
+            ],
+            "static_friction": 2.5,
+            "texture": "https://raw.githubusercontent.com/JC989/arm-simjam-module/main/assets/labels/R2-S3.png"
+          },
+          {
+            "name": "led-R2-S3",
+            "type": "cube",
+            "size": 0.02,
+            "position": [
+              1.805,
+              0.71,
+              0.63
+            ],
+            "mass": 0.01,
+            "color": [
+              0.1,
+              0.8,
+              0.1
+            ]
+          },
+          {
+            "name": "mod-R3-S1",
+            "type": "cube",
+            "size": 1,
+            "scale": [
+              0.06,
+              0.23,
+              0.06
+            ],
+            "position": [
+              2.45,
+              0.725,
+              0.25
+            ],
+            "mass": 0.04,
+            "color": [
+              0.15,
+              0.17,
+              0.2
+            ],
+            "static_friction": 2.5,
+            "texture": "https://raw.githubusercontent.com/JC989/arm-simjam-module/main/assets/labels/R3-S1.png"
+          },
+          {
+            "name": "led-R3-S1",
+            "type": "cube",
+            "size": 0.02,
+            "position": [
+              2.505,
+              0.71,
+              0.23
+            ],
+            "mass": 0.01,
+            "color": [
+              0.1,
+              0.8,
+              0.1
+            ]
+          },
+          {
+            "name": "mod-R3-S2",
+            "type": "cube",
+            "size": 1,
+            "scale": [
+              0.06,
+              0.23,
+              0.06
+            ],
+            "position": [
+              2.45,
+              0.725,
+              0.45
+            ],
+            "mass": 0.04,
+            "color": [
+              0.15,
+              0.17,
+              0.2
+            ],
+            "static_friction": 2.5,
+            "texture": "https://raw.githubusercontent.com/JC989/arm-simjam-module/main/assets/labels/R3-S2.png"
+          },
+          {
+            "name": "led-R3-S2",
+            "type": "cube",
+            "size": 0.02,
+            "position": [
+              2.505,
+              0.71,
+              0.43
+            ],
+            "mass": 0.01,
+            "color": [
+              0.1,
+              0.8,
+              0.1
+            ]
+          },
+          {
+            "name": "mod-R3-S3",
+            "type": "cube",
+            "size": 1,
+            "scale": [
+              0.06,
+              0.23,
+              0.06
+            ],
+            "position": [
+              2.45,
+              0.725,
+              0.65
+            ],
+            "mass": 0.04,
+            "color": [
+              0.15,
+              0.17,
+              0.2
+            ],
+            "static_friction": 2.5,
+            "texture": "https://raw.githubusercontent.com/JC989/arm-simjam-module/main/assets/labels/R3-S3.png"
+          },
+          {
+            "name": "led-R3-S3",
+            "type": "cube",
+            "size": 0.02,
+            "position": [
+              2.505,
+              0.71,
+              0.63
+            ],
+            "mass": 0.01,
+            "color": [
+              0.1,
+              0.8,
+              0.1
+            ]
+          },
+          {
+            "name": "mod-R4-S1",
+            "type": "cube",
+            "size": 1,
+            "scale": [
+              0.06,
+              0.23,
+              0.06
+            ],
+            "position": [
+              3.15,
+              0.725,
+              0.25
+            ],
+            "mass": 0.04,
+            "color": [
+              0.15,
+              0.17,
+              0.2
+            ],
+            "static_friction": 2.5,
+            "texture": "https://raw.githubusercontent.com/JC989/arm-simjam-module/main/assets/labels/R4-S1.png"
+          },
+          {
+            "name": "led-R4-S1",
+            "type": "cube",
+            "size": 0.02,
+            "position": [
+              3.205,
+              0.71,
+              0.23
+            ],
+            "mass": 0.01,
+            "color": [
+              0.1,
+              0.8,
+              0.1
+            ]
+          },
+          {
+            "name": "mod-R4-S2",
+            "type": "cube",
+            "size": 1,
+            "scale": [
+              0.06,
+              0.23,
+              0.06
+            ],
+            "position": [
+              3.15,
+              0.725,
+              0.45
+            ],
+            "mass": 0.04,
+            "color": [
+              0.15,
+              0.17,
+              0.2
+            ],
+            "static_friction": 2.5,
+            "texture": "https://raw.githubusercontent.com/JC989/arm-simjam-module/main/assets/labels/R4-S2.png"
+          },
+          {
+            "name": "led-R4-S2",
+            "type": "cube",
+            "size": 0.02,
+            "position": [
+              3.205,
+              0.71,
+              0.43
+            ],
+            "mass": 0.01,
+            "color": [
+              0.1,
+              0.8,
+              0.1
+            ]
+          },
+          {
+            "name": "mod-R4-S3",
+            "type": "cube",
+            "size": 1,
+            "scale": [
+              0.06,
+              0.23,
+              0.06
+            ],
+            "position": [
+              3.15,
+              0.725,
+              0.65
+            ],
+            "mass": 0.04,
+            "color": [
+              0.15,
+              0.17,
+              0.2
+            ],
+            "static_friction": 2.5,
+            "texture": "https://raw.githubusercontent.com/JC989/arm-simjam-module/main/assets/labels/R4-S3.png"
+          },
+          {
+            "name": "led-R4-S3",
+            "type": "cube",
+            "size": 0.02,
+            "position": [
+              3.205,
+              0.71,
+              0.63
+            ],
+            "mass": 0.01,
+            "color": [
+              0.1,
+              0.8,
+              0.1
+            ]
+          },
+          {
+            "name": "mod-R5-S1",
+            "type": "cube",
+            "size": 1,
+            "scale": [
+              0.06,
+              0.23,
+              0.06
+            ],
+            "position": [
+              1.05,
+              -0.725,
+              0.25
+            ],
+            "mass": 0.04,
+            "color": [
+              0.15,
+              0.17,
+              0.2
+            ],
+            "static_friction": 2.5,
+            "texture": "https://raw.githubusercontent.com/JC989/arm-simjam-module/main/assets/labels/R5-S1.png"
+          },
+          {
+            "name": "led-R5-S1",
+            "type": "cube",
+            "size": 0.02,
+            "position": [
+              0.995,
+              -0.71,
+              0.23
+            ],
+            "mass": 0.01,
+            "color": [
+              0.1,
+              0.8,
+              0.1
+            ]
+          },
+          {
+            "name": "mod-R5-S2",
+            "type": "cube",
+            "size": 1,
+            "scale": [
+              0.06,
+              0.23,
+              0.06
+            ],
+            "position": [
+              1.05,
+              -0.725,
+              0.45
+            ],
+            "mass": 0.04,
+            "color": [
+              0.15,
+              0.17,
+              0.2
+            ],
+            "static_friction": 2.5,
+            "texture": "https://raw.githubusercontent.com/JC989/arm-simjam-module/main/assets/labels/R5-S2.png"
+          },
+          {
+            "name": "led-R5-S2",
+            "type": "cube",
+            "size": 0.02,
+            "position": [
+              0.995,
+              -0.71,
+              0.43
+            ],
+            "mass": 0.01,
+            "color": [
+              0.1,
+              0.8,
+              0.1
+            ]
+          },
+          {
+            "name": "mod-R5-S3",
+            "type": "cube",
+            "size": 1,
+            "scale": [
+              0.06,
+              0.23,
+              0.06
+            ],
+            "position": [
+              1.05,
+              -0.725,
+              0.65
+            ],
+            "mass": 0.04,
+            "color": [
+              0.15,
+              0.17,
+              0.2
+            ],
+            "static_friction": 2.5,
+            "texture": "https://raw.githubusercontent.com/JC989/arm-simjam-module/main/assets/labels/R5-S3.png"
+          },
+          {
+            "name": "led-R5-S3",
+            "type": "cube",
+            "size": 0.02,
+            "position": [
+              0.995,
+              -0.71,
+              0.63
+            ],
+            "mass": 0.01,
+            "color": [
+              0.1,
+              0.8,
+              0.1
+            ]
+          },
+          {
+            "name": "mod-R6-S1",
+            "type": "cube",
+            "size": 1,
+            "scale": [
+              0.06,
+              0.23,
+              0.06
+            ],
+            "position": [
+              1.75,
+              -0.725,
+              0.25
+            ],
+            "mass": 0.04,
+            "color": [
+              0.15,
+              0.17,
+              0.2
+            ],
+            "static_friction": 2.5,
+            "texture": "https://raw.githubusercontent.com/JC989/arm-simjam-module/main/assets/labels/R6-S1.png"
+          },
+          {
+            "name": "led-R6-S1",
+            "type": "cube",
+            "size": 0.02,
+            "position": [
+              1.695,
+              -0.71,
+              0.23
+            ],
+            "mass": 0.01,
+            "color": [
+              0.1,
+              0.8,
+              0.1
+            ]
+          },
+          {
+            "name": "mod-R6-S2",
+            "type": "cube",
+            "size": 1,
+            "scale": [
+              0.06,
+              0.23,
+              0.06
+            ],
+            "position": [
+              1.75,
+              -0.725,
+              0.45
+            ],
+            "mass": 0.04,
+            "color": [
+              0.15,
+              0.17,
+              0.2
+            ],
+            "static_friction": 2.5,
+            "texture": "https://raw.githubusercontent.com/JC989/arm-simjam-module/main/assets/labels/R6-S2.png"
+          },
+          {
+            "name": "led-R6-S2",
+            "type": "cube",
+            "size": 0.02,
+            "position": [
+              1.695,
+              -0.71,
+              0.43
+            ],
+            "mass": 0.01,
+            "color": [
+              0.1,
+              0.8,
+              0.1
+            ]
+          },
+          {
+            "name": "mod-R6-S3",
+            "type": "cube",
+            "size": 1,
+            "scale": [
+              0.06,
+              0.23,
+              0.06
+            ],
+            "position": [
+              1.75,
+              -0.725,
+              0.65
+            ],
+            "mass": 0.04,
+            "color": [
+              0.15,
+              0.17,
+              0.2
+            ],
+            "static_friction": 2.5,
+            "texture": "https://raw.githubusercontent.com/JC989/arm-simjam-module/main/assets/labels/R6-S3.png"
+          },
+          {
+            "name": "led-R6-S3",
+            "type": "cube",
+            "size": 0.02,
+            "position": [
+              1.695,
+              -0.71,
+              0.63
+            ],
+            "mass": 0.01,
+            "color": [
+              0.1,
+              0.8,
+              0.1
+            ]
+          },
+          {
+            "name": "mod-R7-S1",
+            "type": "cube",
+            "size": 1,
+            "scale": [
+              0.06,
+              0.23,
+              0.06
+            ],
+            "position": [
+              2.45,
+              -0.725,
+              0.25
+            ],
+            "mass": 0.04,
+            "color": [
+              0.15,
+              0.17,
+              0.2
+            ],
+            "static_friction": 2.5,
+            "texture": "https://raw.githubusercontent.com/JC989/arm-simjam-module/main/assets/labels/R7-S1.png"
+          },
+          {
+            "name": "led-R7-S1",
+            "type": "cube",
+            "size": 0.02,
+            "position": [
+              2.395,
+              -0.71,
+              0.23
+            ],
+            "mass": 0.01,
+            "color": [
+              0.1,
+              0.8,
+              0.1
+            ]
+          },
+          {
+            "name": "mod-R7-S2",
+            "type": "cube",
+            "size": 1,
+            "scale": [
+              0.06,
+              0.23,
+              0.06
+            ],
+            "position": [
+              2.45,
+              -0.725,
+              0.45
+            ],
+            "mass": 0.04,
+            "color": [
+              0.15,
+              0.17,
+              0.2
+            ],
+            "static_friction": 2.5,
+            "texture": "https://raw.githubusercontent.com/JC989/arm-simjam-module/main/assets/labels/R7-S2.png"
+          },
+          {
+            "name": "led-R7-S2",
+            "type": "cube",
+            "size": 0.02,
+            "position": [
+              2.395,
+              -0.71,
+              0.43
+            ],
+            "mass": 0.01,
+            "color": [
+              0.1,
+              0.8,
+              0.1
+            ]
+          },
+          {
+            "name": "mod-R7-S3",
+            "type": "cube",
+            "size": 1,
+            "scale": [
+              0.06,
+              0.23,
+              0.06
+            ],
+            "position": [
+              2.45,
+              -0.725,
+              0.65
+            ],
+            "mass": 0.04,
+            "color": [
+              0.15,
+              0.17,
+              0.2
+            ],
+            "static_friction": 2.5,
+            "texture": "https://raw.githubusercontent.com/JC989/arm-simjam-module/main/assets/labels/R7-S3.png"
+          },
+          {
+            "name": "led-R7-S3",
+            "type": "cube",
+            "size": 0.02,
+            "position": [
+              2.395,
+              -0.71,
+              0.63
+            ],
+            "mass": 0.01,
+            "color": [
+              0.1,
+              0.8,
+              0.1
+            ]
+          },
+          {
+            "name": "mod-R8-S1",
+            "type": "cube",
+            "size": 1,
+            "scale": [
+              0.06,
+              0.23,
+              0.06
+            ],
+            "position": [
+              3.15,
+              -0.725,
+              0.25
+            ],
+            "mass": 0.04,
+            "color": [
+              0.15,
+              0.17,
+              0.2
+            ],
+            "static_friction": 2.5,
+            "texture": "https://raw.githubusercontent.com/JC989/arm-simjam-module/main/assets/labels/R8-S1.png"
+          },
+          {
+            "name": "led-R8-S1",
+            "type": "cube",
+            "size": 0.02,
+            "position": [
+              3.095,
+              -0.71,
+              0.23
+            ],
+            "mass": 0.01,
+            "color": [
+              0.1,
+              0.8,
+              0.1
+            ]
+          },
+          {
+            "name": "mod-R8-S2",
+            "type": "cube",
+            "size": 1,
+            "scale": [
+              0.06,
+              0.23,
+              0.06
+            ],
+            "position": [
+              3.15,
+              -0.725,
+              0.45
+            ],
+            "mass": 0.04,
+            "color": [
+              0.15,
+              0.17,
+              0.2
+            ],
+            "static_friction": 2.5,
+            "texture": "https://raw.githubusercontent.com/JC989/arm-simjam-module/main/assets/labels/R8-S2.png"
+          },
+          {
+            "name": "led-R8-S2",
+            "type": "cube",
+            "size": 0.02,
+            "position": [
+              3.095,
+              -0.71,
+              0.43
+            ],
+            "mass": 0.01,
+            "color": [
+              0.1,
+              0.8,
+              0.1
+            ]
+          },
+          {
+            "name": "mod-R8-S3",
+            "type": "cube",
+            "size": 1,
+            "scale": [
+              0.06,
+              0.23,
+              0.06
+            ],
+            "position": [
+              3.15,
+              -0.725,
+              0.65
+            ],
+            "mass": 0.04,
+            "color": [
+              0.15,
+              0.17,
+              0.2
+            ],
+            "static_friction": 2.5,
+            "texture": "https://raw.githubusercontent.com/JC989/arm-simjam-module/main/assets/labels/R8-S3.png"
+          },
+          {
+            "name": "led-R8-S3",
+            "type": "cube",
+            "size": 0.02,
+            "position": [
+              3.095,
+              -0.71,
+              0.63
+            ],
+            "mass": 0.01,
+            "color": [
+              0.1,
+              0.8,
+              0.1
+            ]
+          },
+          {
+            "name": "led-fault",
+            "type": "cube",
+            "size": 0.02,
+            "position": [
+              2.1,
+              1.24,
+              0.83
+            ],
+            "mass": 0.01,
+            "color": [
+              1.0,
+              0.55,
+              0.0
+            ]
           }
-        ]
+        ],
+        "lighting": {
+          "lights": [
+            {
+              "type": "directional",
+              "direction": [
+                0,
+                0,
+                -1
+              ],
+              "color": [
+                0.5,
+                0.5,
+                0.5
+              ],
+              "position": [
+                1.5,
+                0,
+                3
+              ]
+            },
+            {
+              "type": "directional",
+              "direction": [
+                0,
+                1,
+                -0.35
+              ],
+              "color": [
+                0.6,
+                0.6,
+                0.6
+              ],
+              "position": [
+                1.5,
+                -1.5,
+                1.5
+              ],
+              "shadows": false
+            },
+            {
+              "type": "directional",
+              "direction": [
+                0,
+                -1,
+                -0.35
+              ],
+              "color": [
+                0.6,
+                0.6,
+                0.6
+              ],
+              "position": [
+                1.5,
+                1.5,
+                1.5
+              ],
+              "shadows": false
+            }
+          ],
+          "headlight": 0.4
+        }
       }
     },
     {
-      "name": "table",
+      "name": "shelf-a1",
       "api": "rdk:component:generic",
       "model": "viam-labs:mujoco-sim:obstacle",
       "frame": {
         "parent": "world",
         "translation": {
-          "x": 500,
-          "y": 0,
-          "z": -5
+          "x": 2100.0,
+          "y": 1000.0,
+          "z": 210.0
         },
         "geometry": {
           "type": "box",
-          "x": 900,
-          "y": 1300,
+          "x": 2800,
+          "y": 600,
           "z": 20
         }
       },
       "attributes": {
         "world": "sim-world",
         "color": [
-          0.6,
-          0.6,
-          0.62
-        ]
-      }
-    },
-    {
-      "name": "red-bin",
-      "api": "rdk:component:generic",
-      "model": "viam-labs:mujoco-sim:obstacle",
-      "frame": {
-        "parent": "world",
-        "translation": {
-          "x": 380,
-          "y": -450,
-          "z": 5
-        }
-      },
-      "attributes": {
-        "world": "sim-world",
-        "mesh": "meshes/bin.stl",
-        "scale": [
-          1.5,
-          1.5,
-          1
-        ],
-        "color": [
-          0.8,
-          0.3,
-          0.3
-        ]
-      }
-    },
-    {
-      "name": "blue-bin",
-      "api": "rdk:component:generic",
-      "model": "viam-labs:mujoco-sim:obstacle",
-      "frame": {
-        "parent": "world",
-        "translation": {
-          "x": 620,
-          "y": -450,
-          "z": 5
-        }
-      },
-      "attributes": {
-        "world": "sim-world",
-        "mesh": "meshes/bin.stl",
-        "scale": [
-          1.5,
-          1.5,
-          1
-        ],
-        "color": [
-          0.3,
           0.45,
-          0.8
-        ]
-      }
-    },
-    {
-      "name": "clear-bin",
-      "api": "rdk:component:generic",
-      "model": "viam-labs:mujoco-sim:obstacle",
-      "frame": {
-        "parent": "world",
-        "translation": {
-          "x": 500,
-          "y": 450,
-          "z": 5
-        }
-      },
-      "attributes": {
-        "world": "sim-world",
-        "mesh": "meshes/bin.stl",
-        "scale": [
-          1.5,
-          1.5,
-          1
-        ],
-        "color": [
-          0.5,
-          0.5,
+          0.47,
           0.5
         ]
       }
     },
     {
-      "name": "pick-arm",
+      "name": "shelf-a2",
+      "api": "rdk:component:generic",
+      "model": "viam-labs:mujoco-sim:obstacle",
+      "frame": {
+        "parent": "world",
+        "translation": {
+          "x": 2100.0,
+          "y": 1000.0,
+          "z": 410.0
+        },
+        "geometry": {
+          "type": "box",
+          "x": 2800,
+          "y": 600,
+          "z": 20
+        }
+      },
+      "attributes": {
+        "world": "sim-world",
+        "color": [
+          0.45,
+          0.47,
+          0.5
+        ]
+      }
+    },
+    {
+      "name": "shelf-a3",
+      "api": "rdk:component:generic",
+      "model": "viam-labs:mujoco-sim:obstacle",
+      "frame": {
+        "parent": "world",
+        "translation": {
+          "x": 2100.0,
+          "y": 1000.0,
+          "z": 610.0
+        },
+        "geometry": {
+          "type": "box",
+          "x": 2800,
+          "y": 600,
+          "z": 20
+        }
+      },
+      "attributes": {
+        "world": "sim-world",
+        "color": [
+          0.45,
+          0.47,
+          0.5
+        ]
+      }
+    },
+    {
+      "name": "roof-a",
+      "api": "rdk:component:generic",
+      "model": "viam-labs:mujoco-sim:obstacle",
+      "frame": {
+        "parent": "world",
+        "translation": {
+          "x": 2100.0,
+          "y": 1000.0,
+          "z": 810.0
+        },
+        "geometry": {
+          "type": "box",
+          "x": 2800,
+          "y": 600,
+          "z": 20
+        }
+      },
+      "attributes": {
+        "world": "sim-world",
+        "color": [
+          0.25,
+          0.27,
+          0.3
+        ]
+      }
+    },
+    {
+      "name": "post-a0",
+      "api": "rdk:component:generic",
+      "model": "viam-labs:mujoco-sim:obstacle",
+      "frame": {
+        "parent": "world",
+        "translation": {
+          "x": 700,
+          "y": 1000.0,
+          "z": 400.0
+        },
+        "geometry": {
+          "type": "box",
+          "x": 40,
+          "y": 600,
+          "z": 800
+        }
+      },
+      "attributes": {
+        "world": "sim-world",
+        "color": [
+          0.25,
+          0.27,
+          0.3
+        ]
+      }
+    },
+    {
+      "name": "post-a1",
+      "api": "rdk:component:generic",
+      "model": "viam-labs:mujoco-sim:obstacle",
+      "frame": {
+        "parent": "world",
+        "translation": {
+          "x": 1400,
+          "y": 1000.0,
+          "z": 400.0
+        },
+        "geometry": {
+          "type": "box",
+          "x": 40,
+          "y": 600,
+          "z": 800
+        }
+      },
+      "attributes": {
+        "world": "sim-world",
+        "color": [
+          0.25,
+          0.27,
+          0.3
+        ]
+      }
+    },
+    {
+      "name": "post-a2",
+      "api": "rdk:component:generic",
+      "model": "viam-labs:mujoco-sim:obstacle",
+      "frame": {
+        "parent": "world",
+        "translation": {
+          "x": 2100,
+          "y": 1000.0,
+          "z": 400.0
+        },
+        "geometry": {
+          "type": "box",
+          "x": 40,
+          "y": 600,
+          "z": 800
+        }
+      },
+      "attributes": {
+        "world": "sim-world",
+        "color": [
+          0.25,
+          0.27,
+          0.3
+        ]
+      }
+    },
+    {
+      "name": "post-a3",
+      "api": "rdk:component:generic",
+      "model": "viam-labs:mujoco-sim:obstacle",
+      "frame": {
+        "parent": "world",
+        "translation": {
+          "x": 2800,
+          "y": 1000.0,
+          "z": 400.0
+        },
+        "geometry": {
+          "type": "box",
+          "x": 40,
+          "y": 600,
+          "z": 800
+        }
+      },
+      "attributes": {
+        "world": "sim-world",
+        "color": [
+          0.25,
+          0.27,
+          0.3
+        ]
+      }
+    },
+    {
+      "name": "post-a4",
+      "api": "rdk:component:generic",
+      "model": "viam-labs:mujoco-sim:obstacle",
+      "frame": {
+        "parent": "world",
+        "translation": {
+          "x": 3500,
+          "y": 1000.0,
+          "z": 400.0
+        },
+        "geometry": {
+          "type": "box",
+          "x": 40,
+          "y": 600,
+          "z": 800
+        }
+      },
+      "attributes": {
+        "world": "sim-world",
+        "color": [
+          0.25,
+          0.27,
+          0.3
+        ]
+      }
+    },
+    {
+      "name": "shelf-b1",
+      "api": "rdk:component:generic",
+      "model": "viam-labs:mujoco-sim:obstacle",
+      "frame": {
+        "parent": "world",
+        "translation": {
+          "x": 2100.0,
+          "y": -1000.0,
+          "z": 210.0
+        },
+        "geometry": {
+          "type": "box",
+          "x": 2800,
+          "y": 600,
+          "z": 20
+        }
+      },
+      "attributes": {
+        "world": "sim-world",
+        "color": [
+          0.45,
+          0.47,
+          0.5
+        ]
+      }
+    },
+    {
+      "name": "shelf-b2",
+      "api": "rdk:component:generic",
+      "model": "viam-labs:mujoco-sim:obstacle",
+      "frame": {
+        "parent": "world",
+        "translation": {
+          "x": 2100.0,
+          "y": -1000.0,
+          "z": 410.0
+        },
+        "geometry": {
+          "type": "box",
+          "x": 2800,
+          "y": 600,
+          "z": 20
+        }
+      },
+      "attributes": {
+        "world": "sim-world",
+        "color": [
+          0.45,
+          0.47,
+          0.5
+        ]
+      }
+    },
+    {
+      "name": "shelf-b3",
+      "api": "rdk:component:generic",
+      "model": "viam-labs:mujoco-sim:obstacle",
+      "frame": {
+        "parent": "world",
+        "translation": {
+          "x": 2100.0,
+          "y": -1000.0,
+          "z": 610.0
+        },
+        "geometry": {
+          "type": "box",
+          "x": 2800,
+          "y": 600,
+          "z": 20
+        }
+      },
+      "attributes": {
+        "world": "sim-world",
+        "color": [
+          0.45,
+          0.47,
+          0.5
+        ]
+      }
+    },
+    {
+      "name": "roof-b",
+      "api": "rdk:component:generic",
+      "model": "viam-labs:mujoco-sim:obstacle",
+      "frame": {
+        "parent": "world",
+        "translation": {
+          "x": 2100.0,
+          "y": -1000.0,
+          "z": 810.0
+        },
+        "geometry": {
+          "type": "box",
+          "x": 2800,
+          "y": 600,
+          "z": 20
+        }
+      },
+      "attributes": {
+        "world": "sim-world",
+        "color": [
+          0.25,
+          0.27,
+          0.3
+        ]
+      }
+    },
+    {
+      "name": "post-b0",
+      "api": "rdk:component:generic",
+      "model": "viam-labs:mujoco-sim:obstacle",
+      "frame": {
+        "parent": "world",
+        "translation": {
+          "x": 700,
+          "y": -1000.0,
+          "z": 400.0
+        },
+        "geometry": {
+          "type": "box",
+          "x": 40,
+          "y": 600,
+          "z": 800
+        }
+      },
+      "attributes": {
+        "world": "sim-world",
+        "color": [
+          0.25,
+          0.27,
+          0.3
+        ]
+      }
+    },
+    {
+      "name": "post-b1",
+      "api": "rdk:component:generic",
+      "model": "viam-labs:mujoco-sim:obstacle",
+      "frame": {
+        "parent": "world",
+        "translation": {
+          "x": 1400,
+          "y": -1000.0,
+          "z": 400.0
+        },
+        "geometry": {
+          "type": "box",
+          "x": 40,
+          "y": 600,
+          "z": 800
+        }
+      },
+      "attributes": {
+        "world": "sim-world",
+        "color": [
+          0.25,
+          0.27,
+          0.3
+        ]
+      }
+    },
+    {
+      "name": "post-b2",
+      "api": "rdk:component:generic",
+      "model": "viam-labs:mujoco-sim:obstacle",
+      "frame": {
+        "parent": "world",
+        "translation": {
+          "x": 2100,
+          "y": -1000.0,
+          "z": 400.0
+        },
+        "geometry": {
+          "type": "box",
+          "x": 40,
+          "y": 600,
+          "z": 800
+        }
+      },
+      "attributes": {
+        "world": "sim-world",
+        "color": [
+          0.25,
+          0.27,
+          0.3
+        ]
+      }
+    },
+    {
+      "name": "post-b3",
+      "api": "rdk:component:generic",
+      "model": "viam-labs:mujoco-sim:obstacle",
+      "frame": {
+        "parent": "world",
+        "translation": {
+          "x": 2800,
+          "y": -1000.0,
+          "z": 400.0
+        },
+        "geometry": {
+          "type": "box",
+          "x": 40,
+          "y": 600,
+          "z": 800
+        }
+      },
+      "attributes": {
+        "world": "sim-world",
+        "color": [
+          0.25,
+          0.27,
+          0.3
+        ]
+      }
+    },
+    {
+      "name": "post-b4",
+      "api": "rdk:component:generic",
+      "model": "viam-labs:mujoco-sim:obstacle",
+      "frame": {
+        "parent": "world",
+        "translation": {
+          "x": 3500,
+          "y": -1000.0,
+          "z": 400.0
+        },
+        "geometry": {
+          "type": "box",
+          "x": 40,
+          "y": 600,
+          "z": 800
+        }
+      },
+      "attributes": {
+        "world": "sim-world",
+        "color": [
+          0.25,
+          0.27,
+          0.3
+        ]
+      }
+    },
+    {
+      "name": "cubby-stand",
+      "api": "rdk:component:generic",
+      "model": "viam-labs:mujoco-sim:obstacle",
+      "frame": {
+        "parent": "world",
+        "translation": {
+          "x": -600,
+          "y": 0,
+          "z": 150.0
+        },
+        "geometry": {
+          "type": "box",
+          "x": 340,
+          "y": 340,
+          "z": 300
+        }
+      },
+      "attributes": {
+        "world": "sim-world",
+        "color": [
+          0.3,
+          0.3,
+          0.32
+        ]
+      }
+    },
+    {
+      "name": "cubby-n",
+      "api": "rdk:component:generic",
+      "model": "viam-labs:mujoco-sim:obstacle",
+      "frame": {
+        "parent": "world",
+        "translation": {
+          "x": -600,
+          "y": 165.0,
+          "z": 350.0
+        },
+        "geometry": {
+          "type": "box",
+          "x": 340,
+          "y": 10,
+          "z": 100
+        }
+      },
+      "attributes": {
+        "world": "sim-world",
+        "color": [
+          0.15,
+          0.35,
+          0.7
+        ]
+      }
+    },
+    {
+      "name": "cubby-s",
+      "api": "rdk:component:generic",
+      "model": "viam-labs:mujoco-sim:obstacle",
+      "frame": {
+        "parent": "world",
+        "translation": {
+          "x": -600,
+          "y": -165.0,
+          "z": 350.0
+        },
+        "geometry": {
+          "type": "box",
+          "x": 340,
+          "y": 10,
+          "z": 100
+        }
+      },
+      "attributes": {
+        "world": "sim-world",
+        "color": [
+          0.15,
+          0.35,
+          0.7
+        ]
+      }
+    },
+    {
+      "name": "cubby-e",
+      "api": "rdk:component:generic",
+      "model": "viam-labs:mujoco-sim:obstacle",
+      "frame": {
+        "parent": "world",
+        "translation": {
+          "x": -435.0,
+          "y": 0,
+          "z": 350.0
+        },
+        "geometry": {
+          "type": "box",
+          "x": 10,
+          "y": 320,
+          "z": 100
+        }
+      },
+      "attributes": {
+        "world": "sim-world",
+        "color": [
+          0.15,
+          0.35,
+          0.7
+        ]
+      }
+    },
+    {
+      "name": "cubby-w",
+      "api": "rdk:component:generic",
+      "model": "viam-labs:mujoco-sim:obstacle",
+      "frame": {
+        "parent": "world",
+        "translation": {
+          "x": -765.0,
+          "y": 0,
+          "z": 350.0
+        },
+        "geometry": {
+          "type": "box",
+          "x": 10,
+          "y": 320,
+          "z": 100
+        }
+      },
+      "attributes": {
+        "world": "sim-world",
+        "color": [
+          0.15,
+          0.35,
+          0.7
+        ]
+      }
+    },
+    {
+      "name": "rail",
+      "api": "rdk:component:gantry",
+      "model": "viam-labs:mujoco-sim:rail",
+      "frame": {
+        "parent": "world",
+        "translation": {
+          "x": 0,
+          "y": 0,
+          "z": 300
+        }
+      },
+      "attributes": {
+        "world": "sim-world",
+        "length_mm": 3200,
+        "max_speed_mm_s": 1000,
+        "max_accel_mm_s2": 2000
+      }
+    },
+    {
+      "name": "arm",
       "api": "rdk:component:arm",
       "model": "viam-labs:mujoco-sim:arm",
       "frame": {
-        "parent": "world"
+        "parent": "rail"
       },
       "attributes": {
         "world": "sim-world",
         "asset": "ur5e",
-        "max_joint_deg_s": 60,
-        "max_joint_deg_s2": 120
+        "max_joint_deg_s": 180,
+        "max_joint_deg_s2": 360
       }
     },
     {
-      "name": "pick-gripper",
+      "name": "gripper",
       "api": "rdk:component:gripper",
       "model": "viam-labs:mujoco-sim:gripper",
       "frame": {
-        "parent": "pick-arm",
+        "parent": "arm",
         "translation": {
           "x": 0,
           "y": 0,
@@ -401,7 +1704,7 @@
       },
       "attributes": {
         "world": "sim-world",
-        "mount": "pick-arm",
+        "mount": "arm",
         "asset": "robotiq_2f85"
       }
     },
@@ -410,17 +1713,19 @@
       "api": "rdk:component:camera",
       "model": "viam-labs:mujoco-sim:camera",
       "frame": {
-        "parent": "pick-arm",
+        "parent": "arm",
         "translation": {
           "x": 0,
-          "y": 100,
+          "y": 60,
           "z": 30
         }
       },
       "attributes": {
         "world": "sim-world",
+        "fov_deg": 60,
         "width": 640,
-        "height": 480
+        "height": 480,
+        "near_m": 0.005
       }
     },
     {
@@ -430,38 +1735,20 @@
       "frame": {
         "parent": "world",
         "translation": {
-          "x": 1700,
-          "y": -1300,
-          "z": 1300
+          "x": -1500,
+          "y": -900,
+          "z": 2000
         }
       },
       "attributes": {
         "world": "sim-world",
         "target": [
-          0.5,
+          1.4,
           0,
-          0.1
+          0.3
         ],
         "width": 1280,
         "height": 720
-      }
-    },
-    {
-      "name": "shape-grasps",
-      "api": "rdk:component:pose_tracker",
-      "model": "viam-labs:grasp-pose:top-down",
-      "attributes": {
-        "vision": "shape-segments",
-        "camera": "wrist-cam",
-        "support_z_mm": 5,
-        "gripper": {
-          "type": "parallel",
-          "max_opening_mm": 85,
-          "finger_depth_mm": 40,
-          "finger_width_mm": 22,
-          "finger_thickness_mm": 8,
-          "opening_axis": "x"
-        }
       }
     }
   ],
@@ -471,7 +1758,368 @@
       "api": "rdk:service:generic",
       "model": "hackathons:arm-simjam-module:simjam-test",
       "attributes": {
-        "world": "sim-world"
+        "world": "sim-world",
+        "rail": "rail",
+        "arm": "arm",
+        "gripper": "gripper",
+        "camera": "wrist-cam",
+        "modules": {
+          "R1-S1": {
+            "center_mm": [
+              1050.0,
+              725.0,
+              250
+            ],
+            "front_y_mm": 610,
+            "side": 1,
+            "light_mm": [
+              1105.0,
+              710.0,
+              230.0
+            ]
+          },
+          "R1-S2": {
+            "center_mm": [
+              1050.0,
+              725.0,
+              450
+            ],
+            "front_y_mm": 610,
+            "side": 1,
+            "light_mm": [
+              1105.0,
+              710.0,
+              430.0
+            ]
+          },
+          "R1-S3": {
+            "center_mm": [
+              1050.0,
+              725.0,
+              650
+            ],
+            "front_y_mm": 610,
+            "side": 1,
+            "light_mm": [
+              1105.0,
+              710.0,
+              630.0
+            ]
+          },
+          "R2-S1": {
+            "center_mm": [
+              1750.0,
+              725.0,
+              250
+            ],
+            "front_y_mm": 610,
+            "side": 1,
+            "light_mm": [
+              1805.0,
+              710.0,
+              230.0
+            ]
+          },
+          "R2-S2": {
+            "center_mm": [
+              1750.0,
+              725.0,
+              450
+            ],
+            "front_y_mm": 610,
+            "side": 1,
+            "light_mm": [
+              1805.0,
+              710.0,
+              430.0
+            ]
+          },
+          "R2-S3": {
+            "center_mm": [
+              1750.0,
+              725.0,
+              650
+            ],
+            "front_y_mm": 610,
+            "side": 1,
+            "light_mm": [
+              1805.0,
+              710.0,
+              630.0
+            ]
+          },
+          "R3-S1": {
+            "center_mm": [
+              2450.0,
+              725.0,
+              250
+            ],
+            "front_y_mm": 610,
+            "side": 1,
+            "light_mm": [
+              2505.0,
+              710.0,
+              230.0
+            ]
+          },
+          "R3-S2": {
+            "center_mm": [
+              2450.0,
+              725.0,
+              450
+            ],
+            "front_y_mm": 610,
+            "side": 1,
+            "light_mm": [
+              2505.0,
+              710.0,
+              430.0
+            ]
+          },
+          "R3-S3": {
+            "center_mm": [
+              2450.0,
+              725.0,
+              650
+            ],
+            "front_y_mm": 610,
+            "side": 1,
+            "light_mm": [
+              2505.0,
+              710.0,
+              630.0
+            ]
+          },
+          "R4-S1": {
+            "center_mm": [
+              3150.0,
+              725.0,
+              250
+            ],
+            "front_y_mm": 610,
+            "side": 1,
+            "light_mm": [
+              3205.0,
+              710.0,
+              230.0
+            ]
+          },
+          "R4-S2": {
+            "center_mm": [
+              3150.0,
+              725.0,
+              450
+            ],
+            "front_y_mm": 610,
+            "side": 1,
+            "light_mm": [
+              3205.0,
+              710.0,
+              430.0
+            ]
+          },
+          "R4-S3": {
+            "center_mm": [
+              3150.0,
+              725.0,
+              650
+            ],
+            "front_y_mm": 610,
+            "side": 1,
+            "light_mm": [
+              3205.0,
+              710.0,
+              630.0
+            ]
+          },
+          "R5-S1": {
+            "center_mm": [
+              1050.0,
+              -725.0,
+              250
+            ],
+            "front_y_mm": -610,
+            "side": -1,
+            "light_mm": [
+              995.0,
+              -710.0,
+              230.0
+            ]
+          },
+          "R5-S2": {
+            "center_mm": [
+              1050.0,
+              -725.0,
+              450
+            ],
+            "front_y_mm": -610,
+            "side": -1,
+            "light_mm": [
+              995.0,
+              -710.0,
+              430.0
+            ]
+          },
+          "R5-S3": {
+            "center_mm": [
+              1050.0,
+              -725.0,
+              650
+            ],
+            "front_y_mm": -610,
+            "side": -1,
+            "light_mm": [
+              995.0,
+              -710.0,
+              630.0
+            ]
+          },
+          "R6-S1": {
+            "center_mm": [
+              1750.0,
+              -725.0,
+              250
+            ],
+            "front_y_mm": -610,
+            "side": -1,
+            "light_mm": [
+              1695.0,
+              -710.0,
+              230.0
+            ]
+          },
+          "R6-S2": {
+            "center_mm": [
+              1750.0,
+              -725.0,
+              450
+            ],
+            "front_y_mm": -610,
+            "side": -1,
+            "light_mm": [
+              1695.0,
+              -710.0,
+              430.0
+            ]
+          },
+          "R6-S3": {
+            "center_mm": [
+              1750.0,
+              -725.0,
+              650
+            ],
+            "front_y_mm": -610,
+            "side": -1,
+            "light_mm": [
+              1695.0,
+              -710.0,
+              630.0
+            ]
+          },
+          "R7-S1": {
+            "center_mm": [
+              2450.0,
+              -725.0,
+              250
+            ],
+            "front_y_mm": -610,
+            "side": -1,
+            "light_mm": [
+              2395.0,
+              -710.0,
+              230.0
+            ]
+          },
+          "R7-S2": {
+            "center_mm": [
+              2450.0,
+              -725.0,
+              450
+            ],
+            "front_y_mm": -610,
+            "side": -1,
+            "light_mm": [
+              2395.0,
+              -710.0,
+              430.0
+            ]
+          },
+          "R7-S3": {
+            "center_mm": [
+              2450.0,
+              -725.0,
+              650
+            ],
+            "front_y_mm": -610,
+            "side": -1,
+            "light_mm": [
+              2395.0,
+              -710.0,
+              630.0
+            ]
+          },
+          "R8-S1": {
+            "center_mm": [
+              3150.0,
+              -725.0,
+              250
+            ],
+            "front_y_mm": -610,
+            "side": -1,
+            "light_mm": [
+              3095.0,
+              -710.0,
+              230.0
+            ]
+          },
+          "R8-S2": {
+            "center_mm": [
+              3150.0,
+              -725.0,
+              450
+            ],
+            "front_y_mm": -610,
+            "side": -1,
+            "light_mm": [
+              3095.0,
+              -710.0,
+              430.0
+            ]
+          },
+          "R8-S3": {
+            "center_mm": [
+              3150.0,
+              -725.0,
+              650
+            ],
+            "front_y_mm": -610,
+            "side": -1,
+            "light_mm": [
+              3095.0,
+              -710.0,
+              630.0
+            ]
+          }
+        },
+        "fault_light": "led-fault",
+        "fault_light_park_mm": [
+          2100.0,
+          1240,
+          830.0
+        ],
+        "module_size_mm": [
+          60.0,
+          230.0,
+          60.0
+        ],
+        "cubby_mm": [
+          -600,
+          0,
+          300
+        ],
+        "cubby_inner_mm": 320,
+        "rail_z_mm": 300,
+        "rail_length_mm": 3200
       }
     },
     {
@@ -480,26 +2128,6 @@
       "model": "viam-labs:mujoco-sim:world_state",
       "attributes": {
         "world": "sim-world"
-      }
-    },
-    {
-      "name": "shapes",
-      "api": "rdk:service:vision",
-      "model": "devrel:shape-finder:detector",
-      "attributes": {
-        "camera_name": "wrist-cam"
-      }
-    },
-    {
-      "name": "shape-segments",
-      "api": "rdk:service:vision",
-      "model": "viam:vision:detections-to-segments",
-      "attributes": {
-        "detector_name": "shapes",
-        "camera_name": "wrist-cam",
-        "mean_k": 10,
-        "sigma": 1.25,
-        "confidence_threshold_pct": 0.5
       }
     }
   ]
